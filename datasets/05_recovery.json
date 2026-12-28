@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Можно ли уйти сразу после процедуры?",
+    "category": "После донации",
+    "content": "Даже при хорошем самочувствии отдохните в центре хотя бы 10 минут и выпейте воды или чая.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "title": "Что делать, если в центре закружилась голова?",
+    "category": "После донации",
+    "content": "Оставайтесь на месте, не вставайте резко и сразу позовите медперсонал.",
+    "source_url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "title": "Когда снять повязку?",
+    "category": "После донации",
+    "content": "Если персонал не дал других указаний, оставьте повязку на 3–4 часа и держите её сухой.",
+    "source_url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "title": "Можно ли сегодня пойти на тяжёлую тренировку?",
+    "category": "После донации",
+    "content": "В первые сутки после сдачи избегайте интенсивного спорта и тяжёлой физической работы.",
+    "source_url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "title": "Как пить после сдачи крови?",
+    "category": "После донации",
+    "content": "В первые сутки регулярно восполняйте жидкость. Если врач ограничил питьё, следуйте его назначениям.",
+    "source_url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "title": "Можно ли вечером после донации выпить алкоголь?",
+    "category": "После донации",
+    "content": "В течение первых суток после процедуры воздержитесь от алкоголя.",
+    "source_url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "title": "Как долго не курить после донации?",
+    "category": "После донации",
+    "content": "НМИЦ гематологии рекомендует воздерживаться от курения минимум час после процедуры.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "title": "Как питаться после процедуры?",
+    "category": "После донации",
+    "content": "Возвращайтесь к регулярному питанию. Включите источники белка, кальция и железа.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 8,
+    "is_active": true
+  },
+  {
+    "title": "Какие растительные продукты подойдут после донации?",
+    "category": "После донации",
+    "content": "Например, фасоль и чечевица содержат белок, а гречка и шпинат помогают разнообразить рацион продуктами с железом.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 9,
+    "is_active": true
+  }
+]

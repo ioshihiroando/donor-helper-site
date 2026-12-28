@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Что означает временный отвод?",
+    "category": "Ограничения",
+    "content": "Донацию откладывают на установленный срок или до выполнения условия. После этого требуется оценка врача.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "title": "Что делать при весе меньше 50 кг?",
+    "category": "Ограничения",
+    "content": "При весе ниже 50 кг действует временное ограничение. Уточните требования к выбранной процедуре в центре.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "title": "Что делать при повышенной температуре?",
+    "category": "Ограничения",
+    "content": "При температуре выше 37 °C донацию откладывают. Дождитесь выздоровления и уточните срок у врача с учётом причины.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "title": "Может ли давление стать причиной отвода?",
+    "category": "Ограничения",
+    "content": "Да. Врач оценивает оба показателя давления. По одному домашнему измерению допуск определить нельзя.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "title": "Можно ли сдавать после переливания крови?",
+    "category": "Ограничения",
+    "content": "После переливания крови или её компонентов предусмотрен отвод на 120 календарных дней. Сообщите врачу дату процедуры.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "title": "Что меняется после операции?",
+    "category": "Ограничения",
+    "content": "После хирургического вмешательства предусмотрен отвод на 120 календарных дней. С врачом нужно обсудить также причину операции.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "title": "Как влияют татуировка и пирсинг?",
+    "category": "Ограничения",
+    "content": "После завершения процедур с повреждением кожи действует отвод 120 календарных дней. Сообщите дату последнего сеанса.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "title": "Когда возвращаться после ОРВИ, гриппа или ангины?",
+    "category": "Ограничения",
+    "content": "Срок отвода составляет 30 календарных дней с выздоровления. Начало болезни для отсчёта не подходит.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 8,
+    "is_active": true
+  },
+  {
+    "title": "Как быть при обострении аллергии?",
+    "category": "Ограничения",
+    "content": "При обострении аллергического заболевания действует отвод на 60 календарных дней после окончания острого периода. Дату уточните у врача.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "title": "Можно ли сдавать во время беременности или кормления?",
+    "category": "Ограничения",
+    "content": "В эти периоды действует отвод. Учитывают оба срока — год после родов и 90 дней после завершения лактации. Допуск определяет врач.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 10,
+    "is_active": true
+  },
+  {
+    "title": "Как определить срок после прививки?",
+    "category": "Ограничения",
+    "content": "Срок зависит от вида вакцины. Назовите врачу центра препарат и дату вакцинации. Единого срока для всех прививок нет.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 11,
+    "is_active": true
+  },
+  {
+    "title": "Как поступить после антибиотиков?",
+    "category": "Ограничения",
+    "content": "После окончания приёма действует отвод на 14 календарных дней. Заболевание может требовать большего срока. Не прерывайте лечение ради донации.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 12,
+    "is_active": true
+  },
+  {
+    "title": "Что делать при приёме антикоагулянтов или анальгетиков?",
+    "category": "Ограничения",
+    "content": "Не отменяйте лекарства самостоятельно. Уточните возможность донации у лечащего врача и сообщите о терапии врачу центра.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 13,
+    "is_active": true
+  },
+  {
+    "title": "Есть ли отдельные требования для двух единиц эритроцитов?",
+    "category": "Ограничения",
+    "content": "Для этого вида афереза отдельно оценивают возраст, массу тела и гемоглобин. Требования отличаются от обычной кроводачи.",
+    "source_url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "sort_order": 14,
+    "is_active": true
+  },
+  {
+    "title": "Чем постоянное противопоказание отличается от временного?",
+    "category": "Ограничения",
+    "content": "При постоянном ограничении ожидание само по себе не даёт допуска. Конкретную ситуацию разбирает врач центра.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 15,
+    "is_active": true
+  }
+]

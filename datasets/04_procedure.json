@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Что происходит до сдачи крови?",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии донор заполняет анкету, сдаёт образец крови для анализа и проходит медицинский осмотр.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "title": "Зачем нужна анкета?",
+    "category": "Процедура",
+    "content": "Она помогает врачу выявить ограничения. Укажите сведения о здоровье точно и обсудите непонятные пункты на приёме.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "title": "Кто принимает решение о допуске?",
+    "category": "Процедура",
+    "content": "Врач-трансфузиолог оценивает анкету, результаты анализа и состояние донора перед каждой донацией.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "title": "Сколько времени выделить на сдачу цельной крови?",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии ориентир для визита — около 70 минут с оформлением, осмотром и отдыхом. Сам забор обычно занимает 5–10 минут.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "title": "Сколько длится визит для сдачи плазмы?",
+    "category": "Процедура",
+    "content": "НМИЦ гематологии рекомендует заложить около 1 часа 40 минут на весь визит.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "title": "Сколько времени нужно для сдачи тромбоцитов?",
+    "category": "Процедура",
+    "content": "По оценке НМИЦ гематологии, около 2,5 часа на визит, включая примерно полтора часа на саму процедуру.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "title": "Зачем берут дополнительные пробирки?",
+    "category": "Процедура",
+    "content": "По образцам определяют группу крови, резус-фактор и другие показатели, а также проверяют маркеры инфекций.",
+    "source_url": "https://donor.blood.ru/types-donation/whole-donation.php",
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "title": "Какие системы используют для забора крови?",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии используют стерильные одноразовые системы сбора крови.",
+    "source_url": "https://donor.blood.ru/types-donation/whole-donation.php",
+    "sort_order": 8,
+    "is_active": true
+  },
+  {
+    "title": "Кто следит за донором при плазмаферезе?",
+    "category": "Процедура",
+    "content": "За самочувствием донора и работой оборудования наблюдают врач и медсестра. Сообщайте им о дискомфорте.",
+    "source_url": "https://donor.blood.ru/types-donation/plasma-donation.php",
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "title": "Зачем при плазмаферезе добавляют антикоагулянт?",
+    "category": "Процедура",
+    "content": "Раствор предотвращает свёртывание крови в системе аппарата.",
+    "source_url": "https://donor.blood.ru/types-donation/plasma-donation.php",
+    "sort_order": 10,
+    "is_active": true
+  }
+]

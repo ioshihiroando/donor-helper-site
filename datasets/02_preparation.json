@@ -1,0 +1,106 @@
+[
+  {
+    "title": "Нужно ли приходить на донацию натощак?",
+    "category": "Подготовка",
+    "content": "Перед сдачей донорской крови нужен лёгкий завтрак. Не пропускайте его.",
+    "source_url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "title": "Какой завтрак выбрать?",
+    "category": "Подготовка",
+    "content": "Подойдёт каша на воде без масла, чай и хлеб с вареньем.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "title": "Что исключить из ужина перед донацией?",
+    "category": "Подготовка",
+    "content": "Накануне вечером избегайте жирных, жареных, острых и копчёных блюд. Сохраните эти ограничения утром.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "title": "Можно ли выпить кофе с молоком?",
+    "category": "Подготовка",
+    "content": "Вечером накануне и утром перед донацией исключите молоко и сливки. На завтрак можно выбрать чай.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "title": "Подойдёт ли обезжиренный йогурт?",
+    "category": "Подготовка",
+    "content": "НМИЦ гематологии рекомендует исключить и кисломолочные продукты накануне вечером и утром перед сдачей.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "title": "Можно ли утром съесть омлет?",
+    "category": "Подготовка",
+    "content": "Яйца перед донацией исключают. Выберите, например, кашу на воде.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "title": "Какие фрукты исключает НМИЦ гематологии?",
+    "category": "Подготовка",
+    "content": "В памятке центра на вечер перед донацией и следующее утро отдельно отмечены бананы, авокадо и цитрусовые.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "title": "Подходят ли орехи для перекуса перед донацией?",
+    "category": "Подготовка",
+    "content": "Орехи входят в список исключений накануне вечером и утром. Альтернативой могут быть сушки.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 8,
+    "is_active": true
+  },
+  {
+    "title": "Почему важно соблюдать диету?",
+    "category": "Подготовка",
+    "content": "После жирной еды избыток жировых частиц в образце может затруднить лабораторные исследования.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "title": "Что делать после бессонной ночи?",
+    "category": "Подготовка",
+    "content": "Перенесите визит на день, когда сможете выспаться и будете чувствовать себя хорошо.",
+    "source_url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "sort_order": 10,
+    "is_active": true
+  },
+  {
+    "title": "Какое ограничение действует для алкоголя перед сдачей?",
+    "category": "Подготовка",
+    "content": "До донации нужно выдержать минимум 48 часов без алкоголя.",
+    "source_url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "sort_order": 11,
+    "is_active": true
+  },
+  {
+    "title": "Есть ли особые рекомендации для курящих?",
+    "category": "Подготовка",
+    "content": "НМИЦ гематологии рекомендует не курить минимум час до сдачи крови и два часа до сдачи тромбоцитов.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 12,
+    "is_active": true
+  },
+  {
+    "title": "Что взять гражданину России в НМИЦ гематологии?",
+    "category": "Подготовка",
+    "content": "Центр просит оригинал паспорта с постоянной или временной регистрацией и СНИЛС. Уточните требования перед визитом.",
+    "source_url": "https://donor.blood.ru/how-donor/who-donor.php",
+    "sort_order": 13,
+    "is_active": true
+  }
+]

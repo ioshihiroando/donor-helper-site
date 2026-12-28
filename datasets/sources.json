@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Цельная кровь",
+    "url": "https://donor.blood.ru/types-donation/whole-donation.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Плазма",
+    "url": "https://donor.blood.ru/types-donation/plasma-donation.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Тромбоциты",
+    "url": "https://donor.blood.ru/types-donation/platelet-donation.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Кто может стать донором",
+    "url": "https://donor.blood.ru/how-donor/who-donor.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Подготовка и восстановление",
+    "url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Питание",
+    "url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Противопоказания",
+    "url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Частые вопросы",
+    "url": "https://donor.blood.ru/questions/",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Запись в НМИЦ гематологии",
+    "url": "https://donor.blood.ru/contacts/",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  }
+]
