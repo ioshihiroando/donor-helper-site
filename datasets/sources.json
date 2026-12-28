@@ -76,5 +76,101 @@
     "url": "https://yadonor.ru/donorstvo/faq",
     "checked_at": "2026-12-28",
     "publisher": "Служба крови"
+  },
+  {
+    "title": "Приказ Минздрава России от 27.03.2026 № 215н, приложение № 2. Вступает в силу 01.01.2027",
+    "url": "https://publication.pravo.gov.ru/document/0001202604280002",
+    "checked_at": "2026-12-28",
+    "publisher": "Официальное опубликование правовых актов"
+  },
+  {
+    "title": "Исходный код pages/Info.jsx",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Info.jsx",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Исходный код pages/Offers.jsx",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Offers.jsx",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Исходный код pages/CenterDetails.jsx",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/CenterDetails.jsx",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Исходный код pages/EventDetails.jsx",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/EventDetails.jsx",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Исходный код pages/Home.jsx",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Home.jsx",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Исходный код lib/storage.js",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/lib/storage.js",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Этапы сдачи крови",
+    "url": "https://www.donor.blood.ru/how-donor/donation-process.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Мифы о донорстве",
+    "url": "https://donor.blood.ru/myths-donation/",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Карантинизация плазмы",
+    "url": "https://www.donor.blood.ru/how-donor/plasma-quarantine.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Льготы для доноров",
+    "url": "https://donor.blood.ru/guide/benefits-donors.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Почётный донор России",
+    "url": "https://www.donor.blood.ru/guide/how-honorary-donor.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Донорский светофор",
+    "url": "https://yadonor.ru/donorstvo/become/gde-sdat/map-lights",
+    "checked_at": "2026-12-28",
+    "publisher": "Служба крови"
+  },
+  {
+    "title": "Льготы для доноров",
+    "url": "https://yadonor.ru/donorstvo/become/privileges",
+    "checked_at": "2026-12-28",
+    "publisher": "Служба крови"
+  },
+  {
+    "title": "Согласие и анкета донора",
+    "url": "https://sklif.mos.ru/faq/",
+    "checked_at": "2026-12-28",
+    "publisher": "НИИ СП им. Н. В. Склифосовского"
+  },
+  {
+    "title": "Первая донация и планирование следующего визита",
+    "url": "https://yadonor.ru/",
+    "checked_at": "2026-12-28",
+    "publisher": "Служба крови"
   }
 ]
