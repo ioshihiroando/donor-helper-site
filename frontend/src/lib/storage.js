@@ -44,6 +44,7 @@ function cleanDonation(d) {
   return {
     id: String(d.id ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 7)),
     date: d.date,
+    ...(typeof d.center === "string" ? { center: d.center } : {}),
     type: LEGACY_TYPES[d.type] ?? d.type,
     volume: Number(d.volume) > 0 ? Number(d.volume) : 0,
     createdAt: d.createdAt ?? null,
