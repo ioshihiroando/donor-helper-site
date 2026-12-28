@@ -48,6 +48,7 @@ class CenterCreate(BaseModel):
     city: str = Field(default="Москва", max_length=100)
     address: str = Field(min_length=1, max_length=500)
     website_url: str | None = Field(default=None, max_length=500)
+    appointment_required: bool | None = None
 
     @field_validator("name", "city", "address")
     @classmethod

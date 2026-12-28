@@ -12,13 +12,14 @@ from fastapi import (
     APIRouter,
 )
 
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 from sqlalchemy import or_
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db, check_database_connection
+from app.ics import build_ics
 
 from app.models import (
     Center,
@@ -56,8 +57,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=FRONTEND_ORIGINS,
     allow_credentials=False,
-    allow_methods=["GET"],
-    allow_headers=["Content-Type"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Content-Type", "X-Admin-Key"],
 )
 
 
@@ -149,16 +150,33 @@ def health_check():
     }
 
 
+@app.get(
+    "/api/admin/check",
+    summary="Проверить ключ администратора",
+    dependencies=[Depends(require_admin_key)],
+)
+def check_admin(response: Response):
+    response.headers["Cache-Control"] = "no-store"
+    return {"detail": "Доступ разрешён"}
+
+
 @centers_router.get(
     "",
     summary="Получить список центров",
     description=(
-        "Возвращает список всех центров сдачи крови, "
-        "сохранённых в базе данных. Авторизация не требуется."
+        "Без фильтра возвращает все центры. "
+        "appointment_required=false — можно без записи, true — запись обязательна. "
+        "При фильтрации центры с неизвестными условиями не показываются."
     ),
 )
-def get_centers(db: Session = Depends(get_db)):
-    return db.query(Center).all()
+def get_centers(
+    appointment_required: bool | None = None,
+    db: Session = Depends(get_db),
+):
+    query = db.query(Center)
+    if appointment_required is not None:
+        query = query.filter(Center.appointment_required == appointment_required)
+    return query.all()
 
 
 @centers_router.get(
@@ -242,6 +260,8 @@ def update_center(
     center.city = center_data.city
     center.address = center_data.address
     center.website_url = center_data.website_url
+    if "appointment_required" in center_data.model_fields_set:
+        center.appointment_required = center_data.appointment_required
 
     db.commit()
     db.refresh(center)
@@ -323,6 +343,22 @@ def get_event(
         )
 
     return event
+
+
+@events_router.get(
+    "/{event_id}/ics",
+    summary="Скачать мероприятие для календаря",
+    response_class=Response,
+    responses={200: {"content": {"text/calendar": {}}}},
+)
+def download_event_ics(event_id: int, db: Session = Depends(get_db)):
+    event = get_event(event_id, db)
+    center = db.get(Center, event.center_id) if event.center_id is not None else None
+    return Response(
+        content=build_ics(event, center),
+        media_type="text/calendar",
+        headers={"Content-Disposition": f'attachment; filename="event-{event_id}.ics"'},
+    )
 
 
 @events_router.post(
