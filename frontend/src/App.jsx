@@ -18,7 +18,7 @@ import { useMatrix } from './lib/useMatrix.js'
 function parseHash() {
   const [page = 'home', id] = window.location.hash.replace(/^#\/?/, '').split('/')
   if (page === 'info' && id) return { page: 'rules', id }
-  if (['home', 'offers', 'admin', 'rules', 'prepare', 'donor', 'diary'].includes(page)) return { page }
+  if (['home', 'info', 'offers', 'admin', 'rules', 'prepare', 'donor', 'diary'].includes(page)) return { page }
   if (page === 'centers' || page === 'new' || (['calendar','events'].includes(page) && id)) return { page, id }
   return { page: 'home' }
 }
