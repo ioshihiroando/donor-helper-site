@@ -1,0 +1,32 @@
+import { API_URL } from '../config.js'
+
+export async function adminRequest(key, path, method = 'GET', data) {
+  let response
+  try {
+    response = await fetch(API_URL + '/api/' + path, {
+      method,
+      cache: 'no-store',
+      redirect: 'error',
+      headers: { 'X-Admin-Key': key, 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    })
+  } catch {
+    throw new Error('Нет связи с сервером. Проверьте подключение и обновите список.')
+  }
+  const result = await response.json().catch(() => null)
+  if (response.status === 403) throw new Error('Ключ администратора неверный.')
+  if (!response.ok || !result) {
+    const detail = result?.detail
+    if (typeof detail === 'string') throw new Error(detail)
+    const message = detail?.[0]?.msg?.replace('Value error, ', '')
+    throw new Error(message || 'Не удалось выполнить запрос. Проверьте данные.')
+  }
+  return result
+}
+
+export async function loadAdminData(key) {
+  const [events, centers, rules, intervals] = await Promise.all(
+    ['events', 'centers', 'admin/rules', 'admin/intervals'].map(path => adminRequest(key, path))
+  )
+  return { events, centers, rules, intervals: intervals.versions, types: intervals.types }
+}

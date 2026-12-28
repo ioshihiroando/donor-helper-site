@@ -5,6 +5,7 @@ import EventDetails from './pages/EventDetails.jsx'
 import Home from './pages/Home.jsx'
 import Info from './pages/Info.jsx'
 import Offers from './pages/Offers.jsx'
+import Admin from './pages/Admin.jsx'
 import { getCenters, getEvents } from './lib/api.js'
 import { useAsync } from './lib/useAsync.js'
 import { useDonorStore } from './lib/useDonorStore.js'
@@ -14,7 +15,7 @@ import { useMatrix } from './lib/useMatrix.js'
 // Работает на GitHub Pages без настройки сервера.
 function parseHash() {
   const [page = 'home', id] = window.location.hash.replace(/^#\/?/, '').split('/')
-  if (['home', 'info', 'offers'].includes(page)) return { page }
+  if (['home', 'info', 'offers', 'admin'].includes(page)) return { page }
   if ((page === 'centers' || page === 'events') && id) return { page, id }
   return { page: 'home' }
 }
@@ -34,6 +35,11 @@ function useRoute() {
 
 export default function App() {
   const route = useRoute()
+  if (route.page === 'admin') return <Admin />
+  return <PublicApp route={route} />
+}
+
+function PublicApp({ route }) {
   const store = useDonorStore()
   const matrix = useMatrix()
   // мероприятия и центры нужны на нескольких экранах — грузим один раз
