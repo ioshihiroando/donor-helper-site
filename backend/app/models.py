@@ -22,6 +22,7 @@ class Base(DeclarativeBase):
 class Center(Base):
     __tablename__ = "centers"
 
+    appointment_required: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(255))
     city: Mapped[str] = mapped_column(

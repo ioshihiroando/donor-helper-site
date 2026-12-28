@@ -153,12 +153,19 @@ def health_check():
     "",
     summary="Получить список центров",
     description=(
-        "Возвращает список всех центров сдачи крови, "
-        "сохранённых в базе данных. Авторизация не требуется."
+        "Без фильтра возвращает все центры. "
+        "appointment_required=false — можно без записи, true — запись обязательна. "
+        "При фильтрации центры с неизвестными условиями не показываются."
     ),
 )
-def get_centers(db: Session = Depends(get_db)):
-    return db.query(Center).all()
+def get_centers(
+    appointment_required: bool | None = None,
+    db: Session = Depends(get_db),
+):
+    query = db.query(Center)
+    if appointment_required is not None:
+        query = query.filter(Center.appointment_required == appointment_required)
+    return query.all()
 
 
 @centers_router.get(
@@ -242,6 +249,8 @@ def update_center(
     center.city = center_data.city
     center.address = center_data.address
     center.website_url = center_data.website_url
+    if "appointment_required" in center_data.model_fields_set:
+        center.appointment_required = center_data.appointment_required
 
     db.commit()
     db.refresh(center)
