@@ -4,7 +4,7 @@ html, body { background:#101015 }
   --ink:#faf9ff; --ink-2:#dad7e5; --ink-3:#bab7c9; --red:#ff928a; --red-dark:#ff928a;
   --red-soft:#302d39; --red-softer:#291b26; --red-bar:#49313a;
   --line:#383644; --line-accent:#513845; --line-input:#474454;
-  color:var(--ink); color-scheme:dark; font: 400 16px/1.4 'Inter Variable', sans-serif;
+  color:var(--ink); color-scheme:dark; font-size:16px; line-height:1.4;
   max-width:1208px; margin:auto; padding:0 20px 64px; overflow-wrap:anywhere;
 }
 .app :focus-visible { outline:3px solid #bfaaff; outline-offset:3px }
@@ -17,7 +17,7 @@ html, body { background:#101015 }
 .brand img { width:62px; margin-right:-2px }
 .topbar nav { gap:12px }
 .topbar nav a { width:106px; height:38px; border-radius:22px; justify-content:center; color:#d4d0dc }
-.topbar nav span { display:none }
+.topbar nav svg { display:none }
 .topbar nav a[aria-current], .topbar nav a:hover { color:var(--red); background:#2b2831 }
 .ai-link { justify-content:center; background:#2e263e; color:#cab9ff; width:132px; height:43px; border-radius:24px; font-weight:600 }
 .hero { position:relative; isolation:isolate; padding:53px 54px; min-height:435px; background:#291b26; border-radius:32px }
@@ -83,9 +83,9 @@ html, body { background:#101015 }
   .app { max-width:590px; padding-bottom:calc(110px + env(safe-area-inset-bottom)) }
   .topbar nav { position:fixed; z-index:20; left:50%; transform:translateX(-50%); bottom:calc(11px + env(safe-area-inset-bottom));
     width:min(560px,100% - 20px); height:65px; background:#24242e; border-radius:28px }
-  .topbar nav a { flex:1; height:100%; flex-direction:column; font-size:clamp(10px,3vw,12px); gap:3px; min-width:0 }
+  .topbar nav a { flex:1; height:100%; flex-direction:column; font-size:clamp(10px,3vw,12px); gap:4px; min-width:0 }
   .topbar nav a[aria-current], .topbar nav a:hover { background:none }
-  .topbar nav span { display:block; font-size:21px; line-height:26px }
+  .topbar nav svg { display:block; width:22px; height:22px }
   .hero { padding:3px 20px 48px; min-height:417px }
   .hero img { position:static; display:block; width:232px; max-width:100%; margin:auto }
   .hero h1 { font-size:clamp(24px,8vw,31px); margin:14px 0 11px }
