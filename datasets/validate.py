@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 FILES = ("01_basics", "02_preparation", "03_contraindications", "04_procedure",
          "05_recovery", "06_faq", "07_website")
+SOURCE_PREFIXES = ("https://donor.blood.ru/", "https://www.who.int/", "https://yadonor.ru/")
 REVIEW = date(2027, 1, 1)
 
 
@@ -36,7 +37,7 @@ def validate(backend):
 
     urls, titles, contents, questions = set(), set(), set(), set()
     for s in read("sources"):
-        check(s["url"].startswith("https://donor.blood.ru/") and s["title"] and s["publisher"], s)
+        check(s["url"].startswith(SOURCE_PREFIXES) and s["title"] and s["publisher"], s)
         date.fromisoformat(s["checked_at"])
         unique(urls, s["url"], "Источник")
     fields = {"title", "category", "content", "source_url", "sort_order", "is_active"}

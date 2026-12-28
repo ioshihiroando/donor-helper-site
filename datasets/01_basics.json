@@ -78,5 +78,85 @@
     "source_url": "https://donor.blood.ru/how-donor/who-donor.php",
     "sort_order": 10,
     "is_active": true
+  },
+  {
+    "title": "Кто такой реципиент?",
+    "category": "Основы донорства",
+    "content": "В донорстве крови реципиентом называют человека, которому переливают кровь или её компоненты.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 11,
+    "is_active": true
+  },
+  {
+    "title": "Чем донация отличается от трансфузии?",
+    "category": "Основы донорства",
+    "content": "Донация — сдача крови или её компонентов донором. Трансфузия — их переливание пациенту.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 12,
+    "is_active": true
+  },
+  {
+    "title": "Для чего нужны эритроциты?",
+    "category": "Основы донорства",
+    "content": "Эти клетки содержат гемоглобин и доставляют кислород из лёгких к тканям организма.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 13,
+    "is_active": true
+  },
+  {
+    "title": "Что означают знаки плюс и минус рядом с группой крови?",
+    "category": "Основы донорства",
+    "content": "Они обозначают резус-принадлежность. При наличии на эритроцитах антигена D ставят плюс, при его отсутствии — минус.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 14,
+    "is_active": true
+  },
+  {
+    "title": "Достаточно ли знать только группу крови для переливания?",
+    "category": "Основы донорства",
+    "content": "Нет. При подборе компонентов специалисты проверяют совместимость, в том числе учитывают резус-принадлежность.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 15,
+    "is_active": true
+  },
+  {
+    "title": "Как проходит аппаратная сдача тромбоцитов?",
+    "category": "Основы донорства",
+    "content": "Аппарат отделяет тромбоциты вместе с частью плазмы. Остальные компоненты возвращаются донору.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 16,
+    "is_active": true
+  },
+  {
+    "title": "Зачем нужны регулярные доноры?",
+    "category": "Основы донорства",
+    "content": "Регулярные донации позволяют службе крови планировать пополнение запасов и обеспечивать пациентов компонентами крови круглый год.",
+    "source_url": "https://www.who.int/ru/news-room/fact-sheets/detail/blood-safety-and-availability",
+    "sort_order": 17,
+    "is_active": true
+  },
+  {
+    "title": "В каких ситуациях пациенту может понадобиться переливание?",
+    "category": "Основы донорства",
+    "content": "Например, при тяжёлой травме, операции на сердце или лечении онкологического заболевания.",
+    "source_url": "https://www.who.int/ru/news-room/fact-sheets/detail/blood-safety-and-availability",
+    "sort_order": 18,
+    "is_active": true
+  },
+  {
+    "title": "На какие инфекции ВОЗ рекомендует проверять донорскую кровь?",
+    "category": "Основы донорства",
+    "content": "ВОЗ рекомендует перед использованием каждой донации проверять кровь на ВИЧ, гепатиты B и C, а также сифилис.",
+    "source_url": "https://www.who.int/ru/news-room/fact-sheets/detail/blood-safety-and-availability",
+    "sort_order": 19,
+    "is_active": true
+  },
+  {
+    "title": "Что такое фракционирование плазмы?",
+    "category": "Основы донорства",
+    "content": "При фракционировании из плазмы выделяют отдельные составляющие для производства лекарственных препаратов.",
+    "source_url": "https://www.who.int/ru/news-room/fact-sheets/detail/blood-safety-and-availability",
+    "sort_order": 20,
+    "is_active": true
   }
 ]
