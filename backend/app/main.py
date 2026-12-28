@@ -40,6 +40,7 @@ from app.schemas import (
 )
 
 from app.auth import require_admin_key
+from app.assistant import router as assistant_router
 from app.models import Organization
 from app.organizations import current_organization, find_organization, router as organizations_router
 
@@ -818,3 +819,4 @@ app.include_router(centers_router)
 app.include_router(events_router)
 app.include_router(rules_router)
 app.include_router(intervals_router)
+app.include_router(assistant_router)
