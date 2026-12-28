@@ -50,13 +50,3 @@ export function Guide({ prepare }) {
     <a className="subtle" href="#/rules">Все памятки и частые вопросы →</a>
   </Layout>
 }
-
-export function Donor() {
-  return <Layout title="Donor" assistant>
-    <p className="step">ИИ-ПОМОЩНИК　 /　ПРИМЕР ДИАЛОГА</p>
-    <div className="bubble">Можно прийти без записи?</div>
-    <div className="card">Откройте «Центры» и выберите «Можно без записи». Перед визитом проверьте условия на сайте учреждения.</div>
-    <a className="pill primary" href="#/centers/free">Показать центры без записи</a>
-    <p className="subtle">Вопросы допуска решает врач.</p>
-  </Layout>
-}

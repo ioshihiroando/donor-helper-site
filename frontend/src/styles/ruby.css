@@ -103,3 +103,11 @@ html, body { background:#101015 }
   .filters a:last-child { max-width:calc(100% - 95px) }
   .app h2 { font-size:21px }
 }
+
+.chat-answer { white-space:pre-wrap }
+.chat-turn { scroll-margin-bottom:100px }
+.chat-turn .bubble { max-width:95% }
+.app .field input#question { background:#1d1d26; color:var(--ink) }
+.pill:disabled { opacity:.6; cursor:default }
+.info [id^="rule-"] { scroll-margin-top:20px }
+.info [id^="rule-"]:focus { outline:2px solid var(--red); outline-offset:3px }

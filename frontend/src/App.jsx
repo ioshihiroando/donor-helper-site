@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Landing, Guide, Donor } from './pages/Guide.jsx'
+import { Landing, Guide } from './pages/Guide.jsx'
+import Donor, { useChat } from './pages/Donor.jsx'
 import Nav from './components/Nav.jsx'
 import CenterDetails from './pages/CenterDetails.jsx'
 import EventDetails from './pages/EventDetails.jsx'
@@ -16,7 +17,8 @@ import { useMatrix } from './lib/useMatrix.js'
 // Работает на GitHub Pages без настройки сервера.
 function parseHash() {
   const [page = 'home', id] = window.location.hash.replace(/^#\/?/, '').split('/')
-  if (['home', 'info', 'offers', 'admin', 'rules', 'prepare', 'donor', 'diary'].includes(page)) return { page }
+  if (page === 'info' && id) return { page: 'rules', id }
+  if (['home', 'offers', 'admin', 'rules', 'prepare', 'donor', 'diary'].includes(page)) return { page }
   if (page === 'centers' || page === 'new' || (['calendar','events'].includes(page) && id)) return { page, id }
   return { page: 'home' }
 }
@@ -41,6 +43,7 @@ export default function App() {
 }
 
 function PublicApp({ route }) {
+  const chat = useChat()
   const store = useDonorStore()
   const matrix = useMatrix()
   // мероприятия и центры нужны на нескольких экранах — грузим один раз
@@ -56,8 +59,8 @@ function PublicApp({ route }) {
       <main key={page + ':' + (id || '')}>
         {page === 'home' && <Landing />}
         {['info', 'prepare'].includes(page) && <Guide prepare={page === 'prepare'} />}
-        {page === 'rules' && <Info />}
-        {page === 'donor' && <Donor />}
+        {page === 'rules' && <Info articleId={id} />}
+        {page === 'donor' && <Donor chat={chat} />}
         {(page === 'offers' || listing) &&
           <Offers events={events} centers={centers} showCenters={listing} free={id === 'free'} />}
         {page === 'centers' && !listing && <CenterDetails id={id} events={events} />}
