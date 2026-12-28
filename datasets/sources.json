@@ -1,0 +1,176 @@
+[
+  {
+    "title": "Цельная кровь",
+    "url": "https://donor.blood.ru/types-donation/whole-donation.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Плазма",
+    "url": "https://donor.blood.ru/types-donation/plasma-donation.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Тромбоциты",
+    "url": "https://donor.blood.ru/types-donation/platelet-donation.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Кто может стать донором",
+    "url": "https://donor.blood.ru/how-donor/who-donor.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Подготовка и восстановление",
+    "url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Питание",
+    "url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Противопоказания",
+    "url": "https://donor.blood.ru/how-donor/contr-donation.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Частые вопросы",
+    "url": "https://donor.blood.ru/questions/",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Запись в НМИЦ гематологии",
+    "url": "https://donor.blood.ru/contacts/",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Словарь донора крови",
+    "url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Безопасность крови и её наличие",
+    "url": "https://www.who.int/ru/news-room/fact-sheets/detail/blood-safety-and-availability",
+    "checked_at": "2026-12-28",
+    "publisher": "Всемирная организация здравоохранения"
+  },
+  {
+    "title": "Рекомендации до и после донации",
+    "url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "checked_at": "2026-12-28",
+    "publisher": "Служба крови"
+  },
+  {
+    "title": "Часто задаваемые вопросы",
+    "url": "https://yadonor.ru/donorstvo/faq",
+    "checked_at": "2026-12-28",
+    "publisher": "Служба крови"
+  },
+  {
+    "title": "Приказ Минздрава России от 27.03.2026 № 215н, приложение № 2. Вступает в силу 01.01.2027",
+    "url": "https://publication.pravo.gov.ru/document/0001202604280002",
+    "checked_at": "2026-12-28",
+    "publisher": "Официальное опубликование правовых актов"
+  },
+  {
+    "title": "Исходный код pages/Info.jsx",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Info.jsx",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Исходный код pages/Offers.jsx",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Offers.jsx",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Исходный код pages/CenterDetails.jsx",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/CenterDetails.jsx",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Исходный код pages/EventDetails.jsx",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/EventDetails.jsx",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Исходный код pages/Home.jsx",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Home.jsx",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Исходный код lib/storage.js",
+    "url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/lib/storage.js",
+    "checked_at": "2026-12-28",
+    "publisher": "Donor · 4f286b0"
+  },
+  {
+    "title": "Этапы сдачи крови",
+    "url": "https://www.donor.blood.ru/how-donor/donation-process.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Мифы о донорстве",
+    "url": "https://donor.blood.ru/myths-donation/",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Карантинизация плазмы",
+    "url": "https://www.donor.blood.ru/how-donor/plasma-quarantine.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Льготы для доноров",
+    "url": "https://donor.blood.ru/guide/benefits-donors.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Почётный донор России",
+    "url": "https://www.donor.blood.ru/guide/how-honorary-donor.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Донорский светофор",
+    "url": "https://yadonor.ru/donorstvo/become/gde-sdat/map-lights",
+    "checked_at": "2026-12-28",
+    "publisher": "Служба крови"
+  },
+  {
+    "title": "Льготы для доноров",
+    "url": "https://yadonor.ru/donorstvo/become/privileges",
+    "checked_at": "2026-12-28",
+    "publisher": "Служба крови"
+  },
+  {
+    "title": "Согласие и анкета донора",
+    "url": "https://sklif.mos.ru/faq/",
+    "checked_at": "2026-12-28",
+    "publisher": "НИИ СП им. Н. В. Склифосовского"
+  },
+  {
+    "title": "Первая донация и планирование следующего визита",
+    "url": "https://yadonor.ru/",
+    "checked_at": "2026-12-28",
+    "publisher": "Служба крови"
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "title": "Донация цельной крови",
+    "category": "Основы донорства",
+    "content": "Донор сдаёт кровь, из которой затем получают отдельные компоненты для пациентов.",
+    "source_url": "https://donor.blood.ru/types-donation/whole-donation.php",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "title": "Объём стандартной кроводачи в НМИЦ гематологии",
+    "category": "Основы донорства",
+    "content": "Стандартная порция цельной крови в НМИЦ гематологии составляет 450 мл. Для лаборатории отдельно берут образцы.",
+    "source_url": "https://donor.blood.ru/types-donation/whole-donation.php",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "title": "Помощь нескольким пациентам за одну донацию",
+    "category": "Основы донорства",
+    "content": "Плазма и эритроциты одной донации могут понадобиться разным пациентам.",
+    "source_url": "https://donor.blood.ru/types-donation/whole-donation.php",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "title": "Назначение резерва крови",
+    "category": "Основы донорства",
+    "content": "Заранее подготовленные компоненты позволяют быстро помочь при экстренной потребности, особенно если нужна редкая группа.",
+    "source_url": "https://donor.blood.ru/types-donation/whole-donation.php",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "title": "Состав плазмы крови",
+    "category": "Основы донорства",
+    "content": "Плазма — жидкая часть крови. Она содержит воду, белки, соли и другие вещества.",
+    "source_url": "https://donor.blood.ru/types-donation/plasma-donation.php",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "title": "Способы получения донорской плазмы",
+    "category": "Основы донорства",
+    "content": "Плазму выделяют из заготовленной крови или собирают отдельно методом плазмафереза.",
+    "source_url": "https://donor.blood.ru/types-donation/plasma-donation.php",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "title": "Аппаратный плазмаферез",
+    "category": "Основы донорства",
+    "content": "Аппарат отделяет плазму и возвращает клетки крови донору. Цикл повторяется несколько раз.",
+    "source_url": "https://donor.blood.ru/types-donation/plasma-donation.php",
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "title": "Роль тромбоцитов в остановке кровотечения",
+    "category": "Основы донорства",
+    "content": "Тромбоциты участвуют в остановке кровотечения. Некоторым пациентам при лечении требуется переливание тромбоцитов.",
+    "source_url": "https://donor.blood.ru/types-donation/platelet-donation.php",
+    "sort_order": 8,
+    "is_active": true
+  },
+  {
+    "title": "Потребность пациентов в донорских тромбоцитах",
+    "category": "Основы донорства",
+    "content": "Донорские тромбоциты могут потребоваться пациентам, у которых из-за болезни или химиотерапии образуется слишком мало тромбоцитов.",
+    "source_url": "https://donor.blood.ru/types-donation/platelet-donation.php",
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "title": "Возраст донора в НМИЦ гематологии",
+    "category": "Основы донорства",
+    "content": "НМИЦ гематологии указывает возраст от 18 лет. Допуск зависит также от вида донации и результатов осмотра.",
+    "source_url": "https://donor.blood.ru/how-donor/who-donor.php",
+    "sort_order": 10,
+    "is_active": true
+  },
+  {
+    "title": "Кого называют реципиентом",
+    "category": "Основы донорства",
+    "content": "В донорстве крови реципиентом называют человека, которому переливают кровь или её компоненты.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 11,
+    "is_active": true
+  },
+  {
+    "title": "Различие между донацией и трансфузией",
+    "category": "Основы донорства",
+    "content": "Донация — сдача крови или её компонентов донором. Трансфузия — их переливание пациенту.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 12,
+    "is_active": true
+  },
+  {
+    "title": "Функция эритроцитов",
+    "category": "Основы донорства",
+    "content": "Эритроциты содержат гемоглобин и доставляют кислород из лёгких к тканям организма.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 13,
+    "is_active": true
+  },
+  {
+    "title": "Обозначения резус-фактора Rh+ и Rh−",
+    "category": "Основы донорства",
+    "content": "Знаки плюс и минус обозначают резус-принадлежность. При наличии на эритроцитах антигена D ставят плюс, при его отсутствии — минус.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 14,
+    "is_active": true
+  },
+  {
+    "title": "Совместимость компонентов крови при переливании",
+    "category": "Основы донорства",
+    "content": "При подборе компонентов специалисты проверяют совместимость, в том числе учитывают резус-принадлежность.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 15,
+    "is_active": true
+  },
+  {
+    "title": "Аппаратная сдача тромбоцитов",
+    "category": "Основы донорства",
+    "content": "Аппарат отделяет тромбоциты вместе с частью плазмы. Остальные компоненты возвращаются донору.",
+    "source_url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "sort_order": 16,
+    "is_active": true
+  },
+  {
+    "title": "Роль регулярного донорства",
+    "category": "Основы донорства",
+    "content": "Регулярные донации позволяют службе крови планировать пополнение запасов и обеспечивать пациентов компонентами крови круглый год.",
+    "source_url": "https://www.who.int/ru/news-room/fact-sheets/detail/blood-safety-and-availability",
+    "sort_order": 17,
+    "is_active": true
+  },
+  {
+    "title": "Ситуации, требующие переливания крови",
+    "category": "Основы донорства",
+    "content": "Переливание может потребоваться при тяжёлой травме, операции на сердце или лечении онкологического заболевания.",
+    "source_url": "https://www.who.int/ru/news-room/fact-sheets/detail/blood-safety-and-availability",
+    "sort_order": 18,
+    "is_active": true
+  },
+  {
+    "title": "Проверка донорской крови на инфекции по рекомендациям ВОЗ",
+    "category": "Основы донорства",
+    "content": "ВОЗ рекомендует перед использованием каждой донации проверять кровь на ВИЧ, гепатиты B и C, а также сифилис.",
+    "source_url": "https://www.who.int/ru/news-room/fact-sheets/detail/blood-safety-and-availability",
+    "sort_order": 19,
+    "is_active": true
+  },
+  {
+    "title": "Фракционирование плазмы",
+    "category": "Основы донорства",
+    "content": "При фракционировании из плазмы выделяют отдельные составляющие для производства лекарственных препаратов.",
+    "source_url": "https://www.who.int/ru/news-room/fact-sheets/detail/blood-safety-and-availability",
+    "sort_order": 20,
+    "is_active": true
+  }
+]

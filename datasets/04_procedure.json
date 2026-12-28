@@ -1,0 +1,162 @@
+[
+  {
+    "title": "Этапы визита до забора крови в НМИЦ гематологии",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии донор заполняет анкету, сдаёт образец крови для анализа и проходит медицинский осмотр.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "title": "Назначение донорской анкеты",
+    "category": "Процедура",
+    "content": "Анкета помогает врачу выявить ограничения. Укажите сведения о здоровье точно и обсудите непонятные пункты на приёме.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "title": "Решение врача о допуске к донации",
+    "category": "Процедура",
+    "content": "Врач-трансфузиолог оценивает анкету, результаты анализа и состояние донора перед каждой донацией.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "title": "Продолжительность визита для сдачи цельной крови в НМИЦ гематологии",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии ориентир для визита — около 70 минут с оформлением, осмотром и отдыхом. Сам забор обычно занимает 5–10 минут.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "title": "Время визита для сдачи плазмы в НМИЦ гематологии",
+    "category": "Процедура",
+    "content": "Для сдачи плазмы НМИЦ гематологии рекомендует выделить около 1 часа 40 минут с учётом всех этапов визита.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "title": "Время визита для сдачи тромбоцитов в НМИЦ гематологии",
+    "category": "Процедура",
+    "content": "Для сдачи тромбоцитов в НМИЦ гематологии выделите около 2,5 часа с учётом осмотра и отдыха.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "title": "Дополнительные пробирки для анализов",
+    "category": "Процедура",
+    "content": "По образцам определяют группу крови, резус-фактор и другие показатели, а также проверяют маркеры инфекций.",
+    "source_url": "https://donor.blood.ru/types-donation/whole-donation.php",
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "title": "Одноразовые системы забора крови",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии используют стерильные одноразовые системы сбора крови.",
+    "source_url": "https://donor.blood.ru/types-donation/whole-donation.php",
+    "sort_order": 8,
+    "is_active": true
+  },
+  {
+    "title": "Наблюдение за донором при плазмаферезе",
+    "category": "Процедура",
+    "content": "За самочувствием донора и работой оборудования наблюдают врач и медсестра. Сообщайте им о дискомфорте.",
+    "source_url": "https://donor.blood.ru/types-donation/plasma-donation.php",
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "title": "Антикоагулянт в аппарате для плазмафереза",
+    "category": "Процедура",
+    "content": "Антикоагулянт предотвращает свёртывание крови в системе аппарата.",
+    "source_url": "https://donor.blood.ru/types-donation/plasma-donation.php",
+    "sort_order": 10,
+    "is_active": true
+  },
+  {
+    "title": "Оформление документов перед повторной сдачей",
+    "category": "Процедура",
+    "content": "В НИИ Склифосовского перед каждой донацией оформляют согласие и анкету. Даже при повторном визите обратитесь в регистратуру.",
+    "source_url": "https://sklif.mos.ru/faq/",
+    "sort_order": 11,
+    "is_active": true
+  },
+  {
+    "title": "Анализ крови из пальца перед донацией",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии до осмотра берут капиллярную кровь из пальца. Врач учитывает результат при решении о сдаче в этот день.",
+    "source_url": "https://www.donor.blood.ru/how-donor/donation-process.php",
+    "sort_order": 12,
+    "is_active": true
+  },
+  {
+    "title": "Буфет перед процедурой",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии после осмотра донору предлагают выпить чай в буфете. Затем его приглашают на донацию.",
+    "source_url": "https://www.donor.blood.ru/how-donor/donation-process.php",
+    "sort_order": 13,
+    "is_active": true
+  },
+  {
+    "title": "Положение донора при сдаче крови",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии кровь сдают в специальном донорском кресле. Перед началом удобно расположитесь и следуйте указаниям персонала.",
+    "source_url": "https://www.donor.blood.ru/how-donor/donation-process.php",
+    "sort_order": 14,
+    "is_active": true
+  },
+  {
+    "title": "Вскрытие одноразовой иглы",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии индивидуальную упаковку иглы открывают при доноре перед процедурой. Если остались вопросы, задайте их сотруднику до начала забора.",
+    "source_url": "https://donor.blood.ru/myths-donation/",
+    "sort_order": 15,
+    "is_active": true
+  },
+  {
+    "title": "Ощущения при введении иглы",
+    "category": "Процедура",
+    "content": "При проколе вены возможен кратковременный дискомфорт. Если боль не проходит или самочувствие меняется, скажите сотруднику.",
+    "source_url": "https://donor.blood.ru/myths-donation/",
+    "sort_order": 16,
+    "is_active": true
+  },
+  {
+    "title": "Циклы автоматического плазмафереза",
+    "category": "Процедура",
+    "content": "При аппаратной сдаче плазмы в НМИЦ гематологии забор крови, отделение плазмы и возврат клеток обычно повторяются 3–4 раза.",
+    "source_url": "https://donor.blood.ru/types-donation/plasma-donation.php",
+    "sort_order": 17,
+    "is_active": true
+  },
+  {
+    "title": "Продолжительность работы аппарата при сдаче плазмы",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии циклы автоматического плазмафереза обычно занимают 30–40 минут. На регистрацию, обследование и отдых нужно дополнительное время.",
+    "source_url": "https://donor.blood.ru/types-donation/plasma-donation.php",
+    "sort_order": 18,
+    "is_active": true
+  },
+  {
+    "title": "Продолжительность самого тромбоцитафереза",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии непосредственно на сбор тромбоцитов отводят около полутора часов. Весь визит занимает больше времени.",
+    "source_url": "https://donor.blood.ru/questions/",
+    "sort_order": 19,
+    "is_active": true
+  },
+  {
+    "title": "Получение справки о донации",
+    "category": "Процедура",
+    "content": "В НМИЦ гематологии после сдачи выдают справку. Сохраните её для подтверждения донации у работодателя.",
+    "source_url": "https://www.donor.blood.ru/how-donor/donation-process.php",
+    "sort_order": 20,
+    "is_active": true
+  }
+]
