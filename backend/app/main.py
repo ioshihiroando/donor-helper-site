@@ -57,8 +57,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=FRONTEND_ORIGINS,
     allow_credentials=False,
-    allow_methods=["GET"],
-    allow_headers=["Content-Type"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Content-Type", "X-Admin-Key"],
 )
 
 
@@ -148,6 +148,16 @@ def health_check():
         "status": "ok",
         "database": "connected",
     }
+
+
+@app.get(
+    "/api/admin/check",
+    summary="Проверить ключ администратора",
+    dependencies=[Depends(require_admin_key)],
+)
+def check_admin(response: Response):
+    response.headers["Cache-Control"] = "no-store"
+    return {"detail": "Доступ разрешён"}
 
 
 @centers_router.get(
