@@ -7,6 +7,8 @@ from urllib.request import Request, urlopen
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.assistant_links import site_links
+
 router = APIRouter(
     prefix="/api/assistant",
     tags=["Donor AI"]
@@ -124,6 +126,16 @@ def generate(text, doc):
 
 @router.post("/chat")
 def chat(body: Question):
+    result = answer_question(body)
+    result["links"] = site_links(
+        body.message, result["sources"]
+    )
+    if result["links"] and not result["sources"]:
+        result["answer"] = "По этому вопросу есть материал на сайте."
+    return result
+
+
+def answer_question(body: Question):
     try:
         doc = find(body.message)
     except (OSError, ValueError, KeyError, TypeError):
