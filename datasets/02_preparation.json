@@ -102,5 +102,101 @@
     "source_url": "https://donor.blood.ru/how-donor/who-donor.php",
     "sort_order": 13,
     "is_active": true
+  },
+  {
+    "title": "На какое время лучше записаться в первый раз?",
+    "category": "Подготовка",
+    "content": "Служба крови советует новичкам выбрать утро. Уточните часы приёма и наличие записи в выбранном центре.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 14,
+    "is_active": true
+  },
+  {
+    "title": "Стоит ли сдавать кровь в день экзамена или защиты проекта?",
+    "category": "Подготовка",
+    "content": "Выберите более спокойный день. Служба крови рекомендует избегать донаций перед экзаменами, соревнованиями и в периоды интенсивной работы.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 15,
+    "is_active": true
+  },
+  {
+    "title": "Можно ли накануне сходить на тяжёлую тренировку?",
+    "category": "Подготовка",
+    "content": "Перенесите интенсивную тренировку. Служба крови советует избегать тяжёлых нагрузок и накануне, и в день процедуры.",
+    "source_url": "https://yadonor.ru/donorstvo/faq",
+    "sort_order": 16,
+    "is_active": true
+  },
+  {
+    "title": "Что можно выпить перед выходом в центр крови?",
+    "category": "Подготовка",
+    "content": "Подойдут, например, морс, компот или минеральная вода. К лёгкому завтраку можно выбрать сладкий чай.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 17,
+    "is_active": true
+  },
+  {
+    "title": "Можно ли заправить еду растительным маслом?",
+    "category": "Подготовка",
+    "content": "Накануне и в день донации Служба крови советует исключить масло, включая растительное.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 18,
+    "is_active": true
+  },
+  {
+    "title": "Что приготовить на ужин вместо мяса или рыбы?",
+    "category": "Подготовка",
+    "content": "Накануне сдачи исключите мясные и рыбные продукты. Можно приготовить отварную крупу или макароны без масла.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 19,
+    "is_active": true
+  },
+  {
+    "title": "Можно ли съесть шоколад или финики для энергии?",
+    "category": "Подготовка",
+    "content": "Оба продукта входят в список исключений накануне и в день сдачи. Для перекуса можно взять сухари или сушки.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 20,
+    "is_active": true
+  },
+  {
+    "title": "Любые ли овощи подходят перед сдачей крови?",
+    "category": "Подготовка",
+    "content": "В рекомендациях Службы крови среди исключений указана свёкла. Проверьте также памятку своего центра.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 21,
+    "is_active": true
+  },
+  {
+    "title": "Как быть, если врач назначил препарат с аспирином?",
+    "category": "Подготовка",
+    "content": "Не прерывайте назначенное лечение самостоятельно. До планирования донации обсудите приём препарата с лечащим врачом и центром крови.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 22,
+    "is_active": true
+  },
+  {
+    "title": "Можно ли заранее выбрать, какой компонент сдавать?",
+    "category": "Подготовка",
+    "content": "Сообщите центру о пожелании до визита. Возможность сдать конкретный компонент зависит в том числе от текущих потребностей учреждения.",
+    "source_url": "https://yadonor.ru/donorstvo/faq",
+    "sort_order": 23,
+    "is_active": true
+  },
+  {
+    "title": "Нужно ли сообщать о спортивном питании?",
+    "category": "Подготовка",
+    "content": "Расскажите врачу центра, какие добавки принимаете. По данным Службы крови, сам по себе приём протеина или аминокислот не исключает донорство. Допуск определяет врач.",
+    "source_url": "https://yadonor.ru/donorstvo/faq",
+    "sort_order": 24,
+    "is_active": true
+  },
+  {
+    "title": "Что делать, если перед визитом нарушил рекомендации по питанию?",
+    "category": "Подготовка",
+    "content": "Свяжитесь с центром и уточните, стоит ли перенести визит. Сообщите, что и когда вы ели. Нарушение диеты может помешать использованию компонентов крови.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 25,
+    "is_active": true
   }
 ]

@@ -52,5 +52,29 @@
     "url": "https://donor.blood.ru/contacts/",
     "checked_at": "2026-12-28",
     "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Словарь донора крови",
+    "url": "https://donor.blood.ru/guide/donor-dictionary.php",
+    "checked_at": "2026-12-28",
+    "publisher": "НМИЦ гематологии Минздрава России"
+  },
+  {
+    "title": "Безопасность крови и её наличие",
+    "url": "https://www.who.int/ru/news-room/fact-sheets/detail/blood-safety-and-availability",
+    "checked_at": "2026-12-28",
+    "publisher": "Всемирная организация здравоохранения"
+  },
+  {
+    "title": "Рекомендации до и после донации",
+    "url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "checked_at": "2026-12-28",
+    "publisher": "Служба крови"
+  },
+  {
+    "title": "Часто задаваемые вопросы",
+    "url": "https://yadonor.ru/donorstvo/faq",
+    "checked_at": "2026-12-28",
+    "publisher": "Служба крови"
   }
 ]
