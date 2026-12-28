@@ -12,13 +12,14 @@ from fastapi import (
     APIRouter,
 )
 
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 from sqlalchemy import or_
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db, check_database_connection
+from app.ics import build_ics
 
 from app.models import (
     Center,
@@ -332,6 +333,22 @@ def get_event(
         )
 
     return event
+
+
+@events_router.get(
+    "/{event_id}/ics",
+    summary="Скачать мероприятие для календаря",
+    response_class=Response,
+    responses={200: {"content": {"text/calendar": {}}}},
+)
+def download_event_ics(event_id: int, db: Session = Depends(get_db)):
+    event = get_event(event_id, db)
+    center = db.get(Center, event.center_id) if event.center_id is not None else None
+    return Response(
+        content=build_ics(event, center),
+        media_type="text/calendar",
+        headers={"Content-Disposition": f'attachment; filename="event-{event_id}.ics"'},
+    )
 
 
 @events_router.post(
