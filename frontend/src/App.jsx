@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Landing, Guide, Donor } from './pages/Guide.jsx'
 import Nav from './components/Nav.jsx'
 import CenterDetails from './pages/CenterDetails.jsx'
 import EventDetails from './pages/EventDetails.jsx'
@@ -15,8 +16,8 @@ import { useMatrix } from './lib/useMatrix.js'
 // Работает на GitHub Pages без настройки сервера.
 function parseHash() {
   const [page = 'home', id] = window.location.hash.replace(/^#\/?/, '').split('/')
-  if (['home', 'info', 'offers', 'admin'].includes(page)) return { page }
-  if ((page === 'centers' || page === 'events') && id) return { page, id }
+  if (['home', 'info', 'offers', 'admin', 'rules', 'prepare', 'donor', 'diary'].includes(page)) return { page }
+  if (page === 'centers' || page === 'new' || (['calendar','events'].includes(page) && id)) return { page, id }
   return { page: 'home' }
 }
 
@@ -46,17 +47,24 @@ function PublicApp({ route }) {
   const events = useAsync(getEvents)
   const centers = useAsync(getCenters)
 
-  const navCurrent = route.page === 'centers' || route.page === 'events' ? 'offers' : route.page
-
+  const { page, id } = route
+  const active = { events: 'offers', calendar: 'offers', prepare: 'info', rules: 'info', new: 'diary' }
+  const listing = page === 'centers' && (!id || id === 'free')
   return (
     <div className="app">
-      <Nav current={navCurrent} />
-      <main className="main">
-        {route.page === 'home' && <Home store={store} matrix={matrix} events={events} />}
-        {route.page === 'info' && <Info />}
-        {route.page === 'offers' && <Offers events={events} centers={centers} />}
-        {route.page === 'centers' && <CenterDetails id={route.id} events={events} />}
-        {route.page === 'events' && <EventDetails id={route.id} centers={centers} />}
+      <Nav current={active[page] || page} />
+      <main key={page + ':' + (id || '')}>
+        {page === 'home' && <Landing />}
+        {['info', 'prepare'].includes(page) && <Guide prepare={page === 'prepare'} />}
+        {page === 'rules' && <Info />}
+        {page === 'donor' && <Donor />}
+        {(page === 'offers' || listing) &&
+          <Offers events={events} centers={centers} showCenters={listing} free={id === 'free'} />}
+        {page === 'centers' && !listing && <CenterDetails id={id} events={events} />}
+        {['events', 'calendar'].includes(page) &&
+          <EventDetails id={id} calendar={page === 'calendar'} centers={centers} />}
+        {['diary', 'new'].includes(page) &&
+          <Home store={store} matrix={matrix} events={events} centers={centers} centerId={id} create={page === 'new'} />}
       </main>
     </div>
   )
