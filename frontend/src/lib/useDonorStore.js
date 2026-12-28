@@ -19,16 +19,16 @@ export function useDonorStore() {
     [data.donations],
   )
 
-  const addDonation = useCallback(({ date, type, volume }) => {
-    const item = { id: newId(), date, type, volume: Number(volume) || 0, createdAt: new Date().toISOString() }
+  const addDonation = useCallback(({ date, type, center, volume }) => {
+    const item = { id: newId(), date, type, center, volume: Number(volume) || 0, createdAt: new Date().toISOString() }
     setData((d) => ({ ...d, donations: [...d.donations, item] }))
     return item
   }, [])
 
-  const updateDonation = useCallback((id, { date, type, volume }) => {
+  const updateDonation = useCallback((id, { date, type, center, volume }) => {
     setData((d) => ({
       ...d,
-      donations: d.donations.map((x) => (x.id === id ? { ...x, date, type, volume: Number(volume) || 0, updatedAt: new Date().toISOString() } : x)),
+      donations: d.donations.map((x) => (x.id === id ? { ...x, date, type, center, volume: Number(volume) || 0, updatedAt: new Date().toISOString() } : x)),
     }))
   }, [])
 

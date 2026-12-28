@@ -1,127 +1,77 @@
-import { useMemo, useRef, useState } from 'react'
+import { useState } from 'react'
 import Icon from '../components/Icon.jsx'
 import InstallBanner from '../components/InstallBanner.jsx'
-import Sheet from '../components/Sheet.jsx'
 import { dateLong, days, num } from '../lib/format.js'
 import { buildNotifications } from '../lib/notifications.js'
 import { DONATION_TYPE_CODES, FALLBACK_TYPE_NAMES, nextAllowed, toISO, typeName } from '../lib/rules.js'
 
-export default function Home({ store, matrix, events }) {
+import { Layout, Row } from '../components/Layout.jsx'
+
+export default function Home({ store, matrix, events, centers, create, centerId }) {
   const { donations, totalVolume, addDonation, updateDonation, removeDonation, nextType, setNextType, readIds, markRead } = store
-  const [sheet, setSheet] = useState(null) // null | 'form' | 'done' | 'history'
-  const [saved, setSaved] = useState(null)
-  const [editing, setEditing] = useState(null) // запись, которую редактируем, или null
-  const notifRef = useRef(null)
-
-  const donationTypes = matrix.data?.donation_types ?? DONATION_TYPE_CODES.map((code) => ({ code, name: FALLBACK_TYPE_NAMES[code] }))
-  // вид следующей донации выбирает пользователь; если такого кода нет в матрице — цельная кровь
-  const target = donationTypes.some((t) => t.code === nextType) ? nextType : 'whole_blood'
+  const [editing, setEditing] = useState(null)
+  const [view, setView] = useState(create ? 'form' : 'list')
+  const [message, setMessage] = useState('')
+  const types = matrix.data?.donation_types ?? DONATION_TYPE_CODES.map(code => ({ code, name: FALLBACK_TYPE_NAMES[code] }))
+  const target = types.some(t => t.code === nextType) ? nextType : 'whole_blood'
   const next = nextAllowed(donations, matrix.data, target)
+  const notifications = buildNotifications({ donations, next, events: events.data })
+  const initialCenter = centers.data?.find(c => String(c.id) === centerId)?.name
 
-  const notifications = useMemo(
-    () => buildNotifications({ donations, next, events: events.data }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [donations, matrix.data, events.data],
-  )
-  const unread = notifications.filter((n) => !readIds.includes(n.id))
-
-  const openBell = () => {
-    notifRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    markRead(notifications.map((n) => n.id))
-  }
-
-  const openNew = () => {
+  function finish(text) {
     setEditing(null)
-    setSheet('form')
+    setView('list')
+    setMessage(text)
+    window.scrollTo(0,0)
   }
 
-  const openEdit = (donation) => {
-    setEditing(donation)
-    setSheet('form')
+  function save(values) {
+    if (editing) updateDonation(editing.id, values)
+    else addDonation(values)
+    if (create) window.location.replace('#/diary')
+    else finish(editing ? 'Изменения сохранены' : 'Донация добавлена')
   }
 
-  const onSave = (values) => {
-    if (editing) {
-      updateDonation(editing.id, values)
-      setEditing(null)
-      setSheet('history') // после правки возвращаемся к списку
-      return
-    }
-    setSaved(addDonation(values))
-    setSheet('done')
+  function edit(entry) {
+    setEditing(entry)
+    setView('form')
+    window.scrollTo(0,0)
   }
 
-  const closeForm = () => {
-    const wasEditing = Boolean(editing)
-    setEditing(null)
-    setSheet(wasEditing ? 'history' : null)
-  }
+  if (view === 'delete') return <Layout title="Удаление" diary back="Изменить запись" onBack={() => setView('form')}>
+    <h2>Удалить донацию за {dateLong(editing.date)}?</h2>
+    <p className="subtle">Восстановить запись не получится.</p>
+    <button className="pill primary" onClick={() => setView('form')}>Оставить запись</button>
+    <button className="pill danger" onClick={() => { removeDonation(editing.id); finish('Запись удалена') }}>Удалить</button>
+  </Layout>
 
-  return (
-    <div className="page home">
-      <header className="page-head page-head--row">
-        <div>
-          <p className="eyebrow mobile-only">Донор-помощник</p>
-          <h1>Привет!</h1>
-        </div>
-        <button className="icon-btn bell" onClick={openBell} aria-label={`Уведомления: ${unread.length} новых`}>
-          <Icon name="bell" />
-          {unread.length > 0 && <span className="badge">{unread.length}</span>}
-        </button>
-      </header>
+  if (view === 'form') return <Layout title={editing ? 'Изменить запись' : 'Новая донация'}
+    diary back="Дневник" href="#/diary" onBack={create ? undefined : () => finish('')}>
+    <DonationForm types={types} initial={editing} initialCenter={initialCenter} centers={centers.data} onSubmit={save} />
+    {editing && <button className="pill danger" onClick={() => setView('delete')}>Удалить запись</button>}
+  </Layout>
 
-      <InstallBanner />
-
-      <div className="home-grid">
-        <div className="home-left">
-          <NextCard
-            next={next}
-            matrix={matrix}
-            hasDonations={donations.length > 0}
-            onRecord={openNew}
-            picker={<TargetPicker types={donationTypes} value={target} onChange={setNextType} />}
-          />
-
-          <div className="counters">
-            <button className="card counter" onClick={() => setSheet('history')} disabled={!donations.length}>
-              <span className="counter__label">Мои сдачи</span>
-              <span className="counter__value">{donations.length}</span>
-            </button>
-            <div className="card counter">
-              <span className="counter__label">Сдано всего</span>
-              <span className="counter__value">{num(totalVolume)} мл</span>
-            </div>
-          </div>
-
-          <button className="btn btn--primary btn--big" onClick={openNew}>
-            <Icon name="plus" size={20} strokeWidth={2.4} />
-            Записать сдачу
-          </button>
-        </div>
-
-        <section className="notifications" ref={notifRef}>
-          <h2>Уведомления</h2>
-          <div className="notif-list">
-            {notifications.map((n) => (
-              <Notification key={n.id} n={n} unread={!readIds.includes(n.id)} />
-            ))}
-          </div>
-        </section>
+  return <Layout title="Дневник" diary>
+    <p className="subtle">История на этом устройстве</p>
+    <a className="pill primary" href="#/new">＋ Добавить донацию</a>
+    {message && <p role="status">{message}</p>}
+    {!donations.length && <p className="subtle">Пока нет записей.</p>}
+    {donations.map((d,i) => <Row key={d.id} number={donations.length-i} title={typeName(d.type,types)}
+      note={[dateLong(d.date), d.center, d.volume ? d.volume+' мл' : ''].filter(Boolean).join(' · ')}
+      onClick={() => edit(d)} />)}
+    <details>
+      <summary>До следующей сдачи · Сдано всего {num(totalVolume)} мл</summary>
+      <NextCard next={next} matrix={matrix} hasDonations={!!donations.length}
+        onRecord={() => edit(null)} picker={<TargetPicker types={types} value={target} onChange={setNextType} />} />
+    </details>
+    <details onToggle={e => { if (e.currentTarget.open) markRead(notifications.map(n => n.id)) }}>
+      <summary>Уведомления · {notifications.filter(n => !readIds.includes(n.id)).length}</summary>
+      <div className="notif-list">
+        {notifications.map(n => <Notification key={n.id} n={n} unread={!readIds.includes(n.id)} />)}
       </div>
-
-      <Sheet open={sheet === 'form'} onClose={closeForm} title={editing ? 'Изменить запись' : 'Записать сдачу'}>
-        <DonationForm key={editing?.id ?? 'new'} types={donationTypes} initial={editing} onSubmit={onSave} />
-      </Sheet>
-
-      <Sheet open={sheet === 'done'} onClose={() => setSheet(null)}>
-        {saved && <Done saved={saved} next={next} target={target} types={donationTypes} onClose={() => setSheet(null)} />}
-      </Sheet>
-
-      <Sheet open={sheet === 'history'} onClose={() => setSheet(null)} title="Мои сдачи">
-        <History donations={donations} types={donationTypes} onEdit={openEdit} onRemove={removeDonation} />
-      </Sheet>
-    </div>
-  )
+    </details>
+    <InstallBanner />
+  </Layout>
 }
 
 function NextCard({ next, matrix, hasDonations, onRecord, picker }) {
@@ -222,7 +172,9 @@ function RulesNote({ matrix, next }) {
   )
 }
 
-function DonationForm({ types, initial, onSubmit }) {
+function DonationForm({ types, initial, initialCenter, centers, onSubmit }) {
+  const [custom, setCustom] = useState(initial?.center)
+  const center = custom ?? initialCenter ?? ""
   const today = toISO(new Date())
   const [date, setDate] = useState(initial?.date ?? today)
   const [type, setType] = useState(initial?.type ?? 'whole_blood')
@@ -241,7 +193,7 @@ function DonationForm({ types, initial, onSubmit }) {
     if (date > today) return setError('Дата сдачи не может быть в будущем')
     const v = Number(volume)
     if (!v || v < 1 || v > 1000) return setError('Укажите объём от 1 до 1000 мл')
-    onSubmit({ date, type, volume: v })
+    onSubmit({ date, type, center: center.trim(), volume: v })
   }
 
   return (
@@ -251,22 +203,22 @@ function DonationForm({ types, initial, onSubmit }) {
         <input type="date" value={date} max={today} onChange={(e) => { setDate(e.target.value); setError('') }} required />
       </label>
 
-      <fieldset className="field">
-        <legend className="field__label">Что сдавали</legend>
-        <div className="chips">
-          {types.map((t) => (
-            <button
-              type="button"
-              key={t.code}
-              className={'chip' + (type === t.code ? ' is-active' : '')}
-              aria-pressed={type === t.code}
-              onClick={() => pickType(t.code)}
-            >
-              {t.name}
-            </button>
-          ))}
-        </div>
-      </fieldset>
+      <label className="field">
+        <span className="field__label">Вид донации</span>
+        <select value={type} onChange={e => pickType(e.target.value)}>
+          {types.map(t => <option key={t.code} value={t.code}>{t.name}</option>)}
+        </select>
+      </label>
+      <label className="field">
+        <span className="field__label">Учреждение</span>
+        <input value={center} list="institutions" placeholder="Введите название" maxLength={255}
+          onChange={e => setCustom(e.target.value)} />
+        <datalist id="institutions">
+          {centers?.map(c => <option key={c.id} value={c.name} />)}
+        </datalist>
+      </label>
+
+
 
       <label className="field">
         <span className="field__label">Сколько сдано, мл</span>
@@ -279,57 +231,9 @@ function DonationForm({ types, initial, onSubmit }) {
 
       {error && <p className="form__error" role="alert">{error}</p>}
 
-      <button className="btn btn--primary btn--big" type="submit">{initial ? 'Сохранить изменения' : 'Сохранить'}</button>
+      <button className="pill primary" type="submit">{initial ? 'Сохранить изменения' : 'Сохранить'}</button>
       <p className="form__privacy">Данные хранятся только на этом устройстве и никуда не отправляются.</p>
     </form>
-  )
-}
-
-function Done({ saved, next, target, types, onClose }) {
-  return (
-    <div className="done">
-      <div className="done__check">
-        <Icon name="check" size={36} strokeWidth={2.4} />
-      </div>
-      <h2>Сдача записана</h2>
-      <p className="done__meta">
-        {dateLong(saved.date)} · {typeName(saved.type, types)}{saved.volume ? ` · ${saved.volume} мл` : ''}
-      </p>
-      {next && !next.unavailable && (
-        <div className="next-card next-card--center">
-          <NextBody next={next} caption={`До следующей сдачи: ${typeName(target, types).toLowerCase()}`} />
-        </div>
-      )}
-      <button className="btn btn--primary btn--big" onClick={onClose}>На главную</button>
-    </div>
-  )
-}
-
-function History({ donations, types, onEdit, onRemove }) {
-  if (!donations.length) return <p className="muted">Пока нет записей.</p>
-  return (
-    <ul className="history">
-      {donations.map((d) => (
-        <li key={d.id} className="history__item">
-          <div>
-            <p className="history__date">{dateLong(d.date)}</p>
-            <p className="muted">{typeName(d.type, types)}{d.volume ? ` · ${d.volume} мл` : ''}</p>
-          </div>
-          <div className="history__actions">
-            <button className="icon-btn icon-btn--soft" aria-label={`Изменить запись от ${dateLong(d.date)}`} onClick={() => onEdit(d)}>
-              <Icon name="edit" size={20} />
-            </button>
-            <button
-              className="icon-btn icon-btn--soft"
-              aria-label={`Удалить запись от ${dateLong(d.date)}`}
-              onClick={() => window.confirm('Удалить эту запись?') && onRemove(d.id)}
-            >
-              <Icon name="trash" size={20} />
-            </button>
-          </div>
-        </li>
-      ))}
-    </ul>
   )
 }
 

@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
 import { registerServiceWorker } from './lib/pwa.js'
 import './styles/app.css'
+import '@fontsource-variable/inter'
+import './styles/ruby.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
