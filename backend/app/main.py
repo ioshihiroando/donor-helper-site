@@ -40,6 +40,8 @@ from app.schemas import (
 )
 
 from app.auth import require_admin_key
+from app.models import Organization
+from app.organizations import current_organization, find_organization, router as organizations_router
 
 FRONTEND_ORIGINS = [
     origin.strip()
@@ -363,6 +365,31 @@ def download_event_ics(event_id: int, db: Session = Depends(get_db)):
     )
 
 
+def event_for_edit(db, event_id, org):
+    query = db.query(Event).filter_by(id=event_id)
+    if org:
+        query = query.filter_by(organization_id=org.id)
+    event = query.with_for_update().first()
+    if not event:
+        raise HTTPException(404, "Мероприятие не найдено")
+    return event
+
+
+def event_fields(db, event_data, org):
+    fields = event_data.model_dump()
+    if org:
+        if event_data.organization_id not in (None, org.id):
+            raise HTTPException(403, "Нельзя сменить владельца акции")
+        fields["organization_id"] = org.id
+    elif event_data.organization_id is not None:
+        find_organization(db, event_data.organization_id)
+    elif "organization_id" not in event_data.model_fields_set:
+        fields.pop("organization_id")
+    if event_data.center_id is not None and not db.get(Center, event_data.center_id):
+        raise HTTPException(404, "Центр сдачи крови не найден")
+    return fields
+
+
 @events_router.post(
     "",
     status_code=201,
@@ -374,26 +401,13 @@ def download_event_ics(event_id: int, db: Session = Depends(get_db)):
         "ссылку на запись и ID центра сдачи крови. "
         "Если указанный центр не существует, возвращает ошибку 404."
     ),
-    dependencies=[Depends(require_admin_key)],
 )
 def create_event(
     event_data: EventCreate,
+    org: Organization | None = Depends(current_organization),
     db: Session = Depends(get_db),
 ):
-    if event_data.center_id is not None:
-        center = (
-            db.query(Center)
-            .filter(Center.id == event_data.center_id)
-            .first()
-        )
-
-        if center is None:
-            raise HTTPException(
-                status_code=404,
-                detail="Центр сдачи крови не найден",
-            )
-
-    event = Event(**event_data.model_dump())
+    event = Event(**event_fields(db, event_data, org))
 
     db.add(event)
     db.commit()
@@ -412,39 +426,15 @@ def create_event(
         "EventCreate. Если мероприятие или указанный центр не найдены, "
         "возвращает ошибку 404."
     ),
-    dependencies=[Depends(require_admin_key)],
 )
 def update_event(
     event_id: int,
     event_data: EventCreate,
+    org: Organization | None = Depends(current_organization),
     db: Session = Depends(get_db),
 ):
-    event = (
-        db.query(Event)
-        .filter(Event.id == event_id)
-        .first()
-    )
-
-    if event is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Мероприятие не найдено",
-        )
-
-    if event_data.center_id is not None:
-        center = (
-            db.query(Center)
-            .filter(Center.id == event_data.center_id)
-            .first()
-        )
-
-        if center is None:
-            raise HTTPException(
-                status_code=404,
-                detail="Центр сдачи крови не найден",
-            )
-
-    for field, value in event_data.model_dump().items():
+    event = event_for_edit(db, event_id, org)
+    for field, value in event_fields(db, event_data, org).items():
         setattr(event, field, value)
 
     db.commit()
@@ -460,24 +450,13 @@ def update_event(
         "Удаляет мероприятие из базы данных по его ID. "
         "Если мероприятие не найдено, возвращает ошибку 404."
     ),
-    dependencies=[Depends(require_admin_key)],
 )
 def delete_event(
     event_id: int,
+    org: Organization | None = Depends(current_organization),
     db: Session = Depends(get_db),
 ):
-    event = (
-        db.query(Event)
-        .filter(Event.id == event_id)
-        .first()
-    )
-
-    if event is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Мероприятие не найдено",
-        )
-
+    event = event_for_edit(db, event_id, org)
     db.delete(event)
     db.commit()
 
@@ -834,6 +813,7 @@ def create_donation_interval_matrix(
     }
 
 
+app.include_router(organizations_router)
 app.include_router(centers_router)
 app.include_router(events_router)
 app.include_router(rules_router)

@@ -66,9 +66,29 @@ class CenterCreate(BaseModel):
         return validate_optional_http_url(value)
 
 
+class OrganizationProfile(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, from_attributes=True)
+    name: str = Field(min_length=1, max_length=255)
+    city: str | None = Field(default=None, max_length=100)
+    address: str | None = Field(default=None, max_length=500)
+    description: str | None = Field(default=None, max_length=3000)
+    website_url: str | None = Field(default=None, max_length=500)
+
+    @field_validator("website_url")
+    @classmethod
+    def validate_website(cls, value):
+        return validate_optional_http_url(value)
+
+
+class OrganizationResponse(OrganizationProfile):
+    id: int
+    has_access: bool
+
+
 class EventCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    organization_id: int | None = Field(default=None, gt=0)
     center_id: int | None = Field(default=None, gt=0)
     title: str = Field(min_length=1, max_length=255)
     description: str | None = None
@@ -122,6 +142,7 @@ class EventCreate(BaseModel):
 
 class EventResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+    organization_id: int | None
 
     id: int
     center_id: int | None

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#f71c52" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ff355a" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M0 -12 Q2 -2 10 0 Q2 2 0 12 Q-2 2 -10 0 Q-2 -2 0 -12" fill="#fff5df"/>
+  </defs>
+  <ellipse cx="210" cy="150" rx="206" ry="148" fill="url(#halo)"/>
+  <g fill="none" stroke="#f08a94" stroke-opacity=".44" stroke-width=".85">
+    <ellipse cx="210" cy="150" rx="197" ry="82" transform="rotate(-17 210 150)"/>
+    <ellipse cx="210" cy="150" rx="170" ry="111" transform="rotate(-27 210 150)"/>
+    <ellipse cx="210" cy="150" rx="142" ry="138" transform="rotate(15 210 150)"/>
+  </g>
+  <g transform="translate(110 13)" stroke-linejoin="round" stroke-width="1">
+    <path fill="#ff7980" stroke="#ffb6ad" d="M100 0 181 116 198 168 175 226 122 258 68 253 25 218 2 166 19 113Z"/>
+    <path fill="#ffd7c7" d="M100 0 52 110 19 113Z"/>
+    <path fill="#ff4f63" d="M100 0 112 83 181 116Z"/>
+    <path fill="#ffbe9d" d="M19 113 52 110 2 166Z"/>
+    <path fill="#ffedda" d="M52 110 112 83 68 138Z"/>
+    <path fill="#ff515d" d="M2 166 52 110 68 138 34 186Z"/>
+    <path fill="#e20036" d="M68 138 112 83 144 166 86 215Z"/>
+    <path fill="#a90033" d="M112 83 181 116 144 166Z"/>
+    <path fill="#ff174d" d="M34 186 68 138 86 215Z"/>
+    <path fill="#ff9881" d="M2 166 34 186 68 253 25 218Z"/>
+    <path fill="#b70030" d="M34 186 86 215 68 253Z"/>
+    <path fill="#ff4356" d="M68 253 86 215 122 258Z"/>
+    <path fill="#ff2451" d="M86 215 144 166 122 258Z"/>
+    <path fill="#80002b" d="M122 258 144 166 198 168 175 226 155 221Z"/>
+  </g>
+  <use href="#star" transform="translate(155 122) scale(1.35)"/>
+  <use href="#star" transform="translate(326 47) scale(1.12)"/>
+  <use href="#star" transform="translate(66 81) scale(.8)"/>
+  <use href="#star" transform="translate(358 208) scale(.6)"/>
+  <use href="#star" transform="translate(284 241) scale(.54)"/>
+  <use href="#star" transform="translate(90 246) scale(.5)"/>
+</svg>

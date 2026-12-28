@@ -14,7 +14,11 @@ export async function adminRequest(key, path, method = 'GET', data) {
     throw new Error('Нет связи с сервером. Проверьте подключение и обновите список.')
   }
   const result = await response.json().catch(() => null)
-  if (response.status === 403) throw new Error('Ключ администратора неверный.')
+  if (response.status === 403) {
+    const error = new Error('Доступ запрещён. Проверьте ключ или запросите новый.')
+    error.denied = true
+    throw error
+  }
   if (!response.ok || !result) {
     const detail = result?.detail
     if (typeof detail === 'string') throw new Error(detail)
@@ -25,8 +29,13 @@ export async function adminRequest(key, path, method = 'GET', data) {
 }
 
 export async function loadAdminData(key) {
-  const [events, centers, rules, intervals] = await Promise.all(
-    ['events', 'centers', 'admin/rules', 'admin/intervals'].map(path => adminRequest(key, path))
+  const session = await adminRequest(key, 'admin/session')
+  const [events, centers] = await Promise.all(
+    ['admin/events', 'centers'].map(path => adminRequest(key, path))
   )
-  return { events, centers, rules, intervals: intervals.versions, types: intervals.types }
+  if (session.role === 'organization') return { events, centers, profile: session.profile }
+  const [rules, intervals, organizations] = await Promise.all(
+    ['admin/rules', 'admin/intervals', 'admin/organizations'].map(path => adminRequest(key, path))
+  )
+  return { events, centers, organizations, rules, intervals: intervals.versions, types: intervals.types }
 }
