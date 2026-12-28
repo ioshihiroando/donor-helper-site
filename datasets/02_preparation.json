@@ -1,0 +1,202 @@
+[
+  {
+    "title": "Почему не стоит сдавать донорскую кровь натощак",
+    "category": "Подготовка",
+    "content": "Перед сдачей донорской крови нужен лёгкий завтрак. Не пропускайте его.",
+    "source_url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "title": "Пример завтрака донора",
+    "category": "Подготовка",
+    "content": "Перед донацией подойдёт каша на воде без масла, чай и хлеб с вареньем.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "title": "Ограничения на ужин перед сдачей крови",
+    "category": "Подготовка",
+    "content": "Накануне вечером избегайте жирных, жареных, острых и копчёных блюд. Сохраните эти ограничения утром.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "title": "Кофе с молоком перед донацией",
+    "category": "Подготовка",
+    "content": "Вечером накануне и утром перед донацией исключите молоко и сливки. На завтрак можно выбрать чай.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "title": "Обезжиренный йогурт перед донацией",
+    "category": "Подготовка",
+    "content": "НМИЦ гематологии рекомендует исключить и кисломолочные продукты накануне вечером и утром перед сдачей.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "title": "Яйца и омлет на завтрак донора",
+    "category": "Подготовка",
+    "content": "Яйца перед донацией исключают. Выберите, например, кашу на воде.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "title": "Ограничения на фрукты в НМИЦ гематологии",
+    "category": "Подготовка",
+    "content": "В памятке НМИЦ гематологии на вечер перед донацией и следующее утро отдельно отмечены бананы, авокадо и цитрусовые.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "title": "Орехи перед донацией",
+    "category": "Подготовка",
+    "content": "Орехи входят в список исключений накануне вечером и утром. Альтернативой могут быть сушки.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 8,
+    "is_active": true
+  },
+  {
+    "title": "Влияние жирной пищи на анализ крови",
+    "category": "Подготовка",
+    "content": "После жирной еды избыток жировых частиц в образце может затруднить лабораторные исследования.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "title": "Донация после бессонной ночи",
+    "category": "Подготовка",
+    "content": "Перенесите визит на день, когда сможете выспаться и будете чувствовать себя хорошо.",
+    "source_url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "sort_order": 10,
+    "is_active": true
+  },
+  {
+    "title": "Алкоголь перед донацией",
+    "category": "Подготовка",
+    "content": "До донации нужно выдержать минимум 48 часов без алкоголя.",
+    "source_url": "https://donor.blood.ru/how-donor/preparation-donation.php",
+    "sort_order": 11,
+    "is_active": true
+  },
+  {
+    "title": "Курение перед сдачей крови и тромбоцитов",
+    "category": "Подготовка",
+    "content": "НМИЦ гематологии рекомендует не курить минимум час до сдачи крови и два часа до сдачи тромбоцитов.",
+    "source_url": "https://donor.blood.ru/how-donor/pitanie-donora.php",
+    "sort_order": 12,
+    "is_active": true
+  },
+  {
+    "title": "Документы гражданина России для визита в НМИЦ гематологии",
+    "category": "Подготовка",
+    "content": "НМИЦ гематологии просит оригинал паспорта с постоянной или временной регистрацией и СНИЛС. Уточните требования перед визитом.",
+    "source_url": "https://donor.blood.ru/how-donor/who-donor.php",
+    "sort_order": 13,
+    "is_active": true
+  },
+  {
+    "title": "Время первой донации",
+    "category": "Подготовка",
+    "content": "Служба крови советует новичкам выбрать утро. Уточните часы приёма и наличие записи в выбранном центре.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 14,
+    "is_active": true
+  },
+  {
+    "title": "Планирование донации перед экзаменами и соревнованиями",
+    "category": "Подготовка",
+    "content": "Выберите более спокойный день. Служба крови рекомендует избегать донаций перед экзаменами, соревнованиями и в периоды интенсивной работы.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 15,
+    "is_active": true
+  },
+  {
+    "title": "Тяжёлые тренировки перед донацией",
+    "category": "Подготовка",
+    "content": "Перенесите интенсивную тренировку. Служба крови советует избегать тяжёлых нагрузок и накануне, и в день процедуры.",
+    "source_url": "https://yadonor.ru/donorstvo/faq",
+    "sort_order": 16,
+    "is_active": true
+  },
+  {
+    "title": "Напитки перед визитом в центр крови",
+    "category": "Подготовка",
+    "content": "Подойдут, например, морс, компот или минеральная вода. К лёгкому завтраку можно выбрать сладкий чай.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 17,
+    "is_active": true
+  },
+  {
+    "title": "Растительное масло в рационе перед донацией",
+    "category": "Подготовка",
+    "content": "Накануне и в день донации Служба крови советует исключить масло, включая растительное.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 18,
+    "is_active": true
+  },
+  {
+    "title": "Чем заменить мясо и рыбу накануне донации",
+    "category": "Подготовка",
+    "content": "Накануне сдачи исключите мясные и рыбные продукты. Можно приготовить отварную крупу или макароны без масла.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 19,
+    "is_active": true
+  },
+  {
+    "title": "Шоколад и финики перед сдачей крови",
+    "category": "Подготовка",
+    "content": "Шоколад и финики входят в список исключений накануне и в день сдачи. Для перекуса можно взять сухари или сушки.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 20,
+    "is_active": true
+  },
+  {
+    "title": "Свёкла перед донацией",
+    "category": "Подготовка",
+    "content": "В рекомендациях Службы крови среди исключений указана свёкла. Проверьте также памятку своего центра.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 21,
+    "is_active": true
+  },
+  {
+    "title": "Подготовка при назначенном аспирине",
+    "category": "Подготовка",
+    "content": "Не прерывайте назначенное лечение самостоятельно. До планирования донации обсудите приём препарата с лечащим врачом и центром крови.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 22,
+    "is_active": true
+  },
+  {
+    "title": "Выбор компонента для донации",
+    "category": "Подготовка",
+    "content": "Сообщите центру о пожелании до визита. Возможность сдать конкретный компонент зависит в том числе от текущих потребностей учреждения.",
+    "source_url": "https://yadonor.ru/donorstvo/faq",
+    "sort_order": 23,
+    "is_active": true
+  },
+  {
+    "title": "Спортивное питание и добавки",
+    "category": "Подготовка",
+    "content": "Сообщите врачу центра о спортивных добавках, включая протеин и аминокислоты. Уточните, относится ли ваш продукт к БАД и какие правила применимы на дату визита.",
+    "source_url": "https://yadonor.ru/donorstvo/faq",
+    "sort_order": 24,
+    "is_active": true
+  },
+  {
+    "title": "Действия при нарушении диеты перед донацией",
+    "category": "Подготовка",
+    "content": "Свяжитесь с центром и уточните, стоит ли перенести визит. Сообщите, что и когда вы ели. Нарушение диеты может помешать использованию компонентов крови.",
+    "source_url": "https://yadonor.ru/donorstvo/become/recommendations",
+    "sort_order": 25,
+    "is_active": true
+  }
+]

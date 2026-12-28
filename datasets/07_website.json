@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Поиск памяток и источников в Donor",
+    "category": "Помощь по сайту",
+    "content": "Откройте «Информация». Материалы собраны по темам. Если у памятки есть ссылка, откройте «Источник».",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Info.jsx",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "title": "Поиск центра крови в Москве",
+    "category": "Помощь по сайту",
+    "content": "Откройте «Предложения», затем список «Центры крови». Выберите центр, чтобы увидеть адрес и связанные мероприятия.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Offers.jsx",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "title": "Ссылка на официальный сайт центра",
+    "category": "Помощь по сайту",
+    "content": "В карточке центра нажмите «Сайт центра». Кнопка видна, если для учреждения указана ссылка.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/CenterDetails.jsx",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "title": "Поиск донорских акций",
+    "category": "Помощь по сайту",
+    "content": "В «Предложениях» откройте раздел «Мероприятия». По кнопке «Подробнее» можно посмотреть время и описание акции.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Offers.jsx",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "title": "Регистрация на акцию у организатора",
+    "category": "Помощь по сайту",
+    "content": "Откройте карточку будущей акции и нажмите «Записаться на сайте», если кнопка есть. Завершите регистрацию у организатора.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/EventDetails.jsx",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "title": "Отсутствие кнопки записи",
+    "category": "Помощь по сайту",
+    "content": "У мероприятия нет ссылки для регистрации. Возможность прийти без записи нужно проверить у организатора.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/EventDetails.jsx",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "title": "Добавление донации в дневник",
+    "category": "Помощь по сайту",
+    "content": "На главной нажмите «Записать сдачу», выберите дату и вид донации, введите объём из справки в миллилитрах и нажмите «Сохранить».",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Home.jsx",
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "title": "Ограничение на будущие даты в дневнике",
+    "category": "Помощь по сайту",
+    "content": "Дневник предназначен для уже состоявшихся донаций. Будущую дату сохранить нельзя.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Home.jsx",
+    "sort_order": 8,
+    "is_active": true
+  },
+  {
+    "title": "Просмотр истории донаций",
+    "category": "Помощь по сайту",
+    "content": "На главной нажмите «Мои сдачи». Кнопка доступна после добавления первой записи.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Home.jsx",
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "title": "Исправление объёма донации",
+    "category": "Помощь по сайту",
+    "content": "В «Моих сдачах» нажмите значок редактирования у нужной даты, поправьте объём и нажмите «Сохранить изменения».",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Home.jsx",
+    "sort_order": 10,
+    "is_active": true
+  },
+  {
+    "title": "Удаление ошибочной записи",
+    "category": "Помощь по сайту",
+    "content": "В «Моих сдачах» нажмите значок удаления рядом с нужной записью. Проверьте дату и подтвердите удаление.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Home.jsx",
+    "sort_order": 11,
+    "is_active": true
+  },
+  {
+    "title": "Хранение дневника в браузере",
+    "category": "Помощь по сайту",
+    "content": "Записи находятся в локальном хранилище браузера на этом устройстве. При очистке данных сайта они могут исчезнуть.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/lib/storage.js",
+    "sort_order": 12,
+    "is_active": true
+  },
+  {
+    "title": "Доступ к дневнику на другом устройстве",
+    "category": "Помощь по сайту",
+    "content": "Дневник не синхронизируется через сервер. Откройте тот же сайт в браузере и профиле, где добавляли записи.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/lib/storage.js",
+    "sort_order": 13,
+    "is_active": true
+  },
+  {
+    "title": "Общий объём донаций",
+    "category": "Помощь по сайту",
+    "content": "На главной карточка «Сдано всего» показывает сумму объёмов записей дневника в миллилитрах.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Home.jsx",
+    "sort_order": 14,
+    "is_active": true
+  },
+  {
+    "title": "Ориентировочная дата следующей донации",
+    "category": "Помощь по сайту",
+    "content": "Приложение показывает ориентир по интервалам. Окончательное решение принимает врач при осмотре.",
+    "source_url": "https://github.com/ioshihiroando/donor-helper-site/blob/4f286b0c9f33f3c5f6f3e103f25477214443d733/frontend/src/pages/Home.jsx",
+    "sort_order": 15,
+    "is_active": true
+  }
+]
