@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Icon from '../components/Icon.jsx'
 import { Empty, ErrorState, Loading } from '../components/Status.jsx'
 import { getRules } from '../lib/api.js'
@@ -6,11 +6,19 @@ import { useAsync } from '../lib/useAsync.js'
 
 // Раздел «Информация» целиком из GET /api/rules.
 // Памятки группируются по полю category (backend уже сортирует по
-// category и sort_order). Категории, в названии которых есть «вопрос»,
+// category и sort_order). Категории, в названии которых есть FAQ или «вопрос»,
 // показываются аккордеоном — так удобнее для частых вопросов.
 
-export default function Info() {
+export default function Info({ articleId }) {
   const rules = useAsync(getRules)
+  const target = rules.data?.find(rule => String(rule.id) === articleId)
+
+  useEffect(() => {
+    if (!target || rules.status !== 'ok') return
+    const card = document.getElementById('rule-' + target.id)
+    card?.focus({ preventScroll: true })
+    card?.scrollIntoView({ block: 'start' })
+  }, [target, rules.status])
 
   return (
     <div className="page info">
@@ -21,17 +29,18 @@ export default function Info() {
 
       {rules.status === 'loading' && <Loading text="Загружаем памятки…" />}
       {rules.status === 'error' && <ErrorState error={rules.error} onRetry={rules.reload} />}
+      {rules.status === 'ok' && articleId && !target && <p role="status">Эта памятка недоступна.</p>}
       {rules.status === 'ok' && rules.data.length === 0 && <Empty text="Памятки пока не добавлены." />}
       {rules.status === 'ok' &&
         groupByCategory(rules.data).map(([category, items]) =>
-          /вопрос/i.test(category) ? (
-            <Faq key={category} title={category} items={items} />
+          /вопрос|faq/i.test(category) ? (
+            <Faq targetId={target?.id} key={category} title={category} items={items} />
           ) : (
             <section key={category}>
               <h2>{category}</h2>
               <div className="two-col">
                 {items.map((r) => (
-                  <article key={r.id} className="card rule">
+                  <article id={`rule-${r.id}`} tabIndex={-1} key={r.id} className="card rule">
                     <h3>{r.title}</h3>
                     <RuleContent text={r.content} />
                     <Source url={r.source_url} />
@@ -91,8 +100,8 @@ function Source({ url }) {
   )
 }
 
-function Faq({ title, items }) {
-  const [open, setOpen] = useState(items[0]?.id)
+function Faq({ title, items, targetId }) {
+  const [open, setOpen] = useState(targetId ?? items[0]?.id)
   return (
     <section>
       <h2>{title}</h2>
@@ -100,7 +109,7 @@ function Faq({ title, items }) {
         {items.map((r) => {
           const isOpen = open === r.id
           return (
-            <div key={r.id} className={'card faq__item' + (isOpen ? ' is-open' : '')}>
+            <div id={`rule-${r.id}`} tabIndex={-1} key={r.id} className={'card faq__item' + (isOpen ? ' is-open' : '')}>
               <button className="faq__q" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : r.id)}>
                 {r.title}
                 <Icon name="chevron" size={22} strokeWidth={2.2} className="faq__chev" />

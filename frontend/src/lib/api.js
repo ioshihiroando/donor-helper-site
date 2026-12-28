@@ -1,4 +1,4 @@
-// API-клиент. Только публичные GET-маршруты backend (см. backend/app/schemas.py).
+// API-клиент. Публичные маршруты backend (см. backend/app/schemas.py).
 // Заголовок X-Admin-Key из браузера не отправляется никогда.
 
 import { API_URL } from '../config.js'
@@ -11,13 +11,13 @@ export class ApiError extends Error {
   }
 }
 
-async function get(path, params) {
+async function request(path, params, options) {
   const url = new URL(API_URL + path)
   if (params) Object.entries(params).forEach(([k, v]) => v != null && url.searchParams.set(k, v))
 
   let res
   try {
-    res = await fetch(url, { headers: { Accept: 'application/json' } })
+    res = await fetch(url, { headers: { Accept: 'application/json' }, ...options })
   } catch {
     throw new ApiError('network', 'Нет связи с сервером')
   }
@@ -31,6 +31,28 @@ async function get(path, params) {
     return await res.json()
   } catch {
     throw new ApiError('json', 'Сервер вернул некорректные данные')
+  }
+}
+
+const get = (path, params) => request(path, params)
+
+export async function askDonor(message) {
+  const data = await request('/api/assistant/chat', null, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message }),
+  })
+  if (typeof data?.answer !== 'string' || !data.answer.trim()) {
+    throw new ApiError('json', 'Пустой ответ помощника')
+  }
+  const valid = (list, pattern) => Array.isArray(list)
+    ? list.filter(item => typeof item?.title === 'string' && item.title.trim()
+        && typeof item.url === 'string' && pattern.test(item.url))
+    : []
+  return {
+    answer: data.answer,
+    links: valid(data.links, /^#\/info\/[1-9]\d*$/),
+    sources: valid(data.sources, /^https?:\/\/[^\s]+$/i),
   }
 }
 
