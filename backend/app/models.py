@@ -36,8 +36,25 @@ class Center(Base):
     )
 
 
+class Organization(Base):
+    __tablename__ = "organizations"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(255))
+    city: Mapped[str | None] = mapped_column(String(100))
+    address: Mapped[str | None] = mapped_column(String(500))
+    description: Mapped[str | None] = mapped_column(Text)
+    website_url: Mapped[str | None] = mapped_column(String(500))
+    key_hash: Mapped[str | None] = mapped_column(String(64), unique=True)
+
+    @property
+    def has_access(self) -> bool:
+        return self.key_hash is not None
+
+
 class Event(Base):
     __tablename__ = "events"
+    organization_id: Mapped[int | None] = mapped_column(ForeignKey("organizations.id"), index=True)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     center_id: Mapped[int | None] = mapped_column(

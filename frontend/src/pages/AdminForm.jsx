@@ -32,6 +32,7 @@ export default function AdminForm({ section, item, data, onSave, busy, error }) 
     e.preventDefault()
     const values = Object.fromEntries(new FormData(e.currentTarget))
     if (section === 'events') {
+      if (!data.profile) values.organization_id = Number(values.organization_id) || null
       values.center_id = Number(values.center_id) || null
       values.starts_at += ':00+03:00'
       values.ends_at = values.ends_at ? values.ends_at + ':00+03:00' : null
@@ -67,6 +68,13 @@ export default function AdminForm({ section, item, data, onSave, busy, error }) 
   }
 
   return <form className="admin-form" onSubmit={submit}>
+    {section === 'organizations' && <>
+      <Field label="Название организации" name="name" defaultValue={item.name} maxLength={255} required />
+      <Field label="Город" name="city" defaultValue={item.city || ''} maxLength={100} />
+      <Field label="Адрес" name="address" defaultValue={item.address || ''} maxLength={500} />
+      <Field label="Сайт" name="website_url" type="url" defaultValue={item.website_url || ''} maxLength={500} />
+      <Field label="Об организации"><textarea name="description" rows={3} maxLength={3000} defaultValue={item.description || ''} /></Field>
+    </>}
     {section === 'centers' && <>
       <Field label="Название центра" name="name" defaultValue={item.name} maxLength={255} required />
       <Field label="Город" name="city" defaultValue={item.city ?? 'Москва'} maxLength={100} required />
@@ -82,8 +90,14 @@ export default function AdminForm({ section, item, data, onSave, busy, error }) 
     </>}
     {section === 'events' && <>
       <Field label="Название акции" name="title" defaultValue={item.title} maxLength={255} required />
+      {!data.profile && <Field label="Организатор (получит права на акцию)">
+        <select name="organization_id" defaultValue={item.organization_id ?? ''}>
+          <option value="">Только администратор</option>
+          {data.organizations.map(o => <option key={o.id} value={o.id}>{o.name} · №{o.id}</option>)}
+        </select>
+      </Field>}
       <Field label="Описание"><textarea name="description" rows={3} defaultValue={item.description || ''} /></Field>
-      <Field label="Центр крови">
+      <Field label="Центр крови (необязательно)">
         <select name="center_id" defaultValue={item.center_id ?? ''}>
           <option value="">Без привязки к центру</option>
           {data.centers.map(c => <option key={c.id} value={c.id}>{c.name} · {c.city}</option>)}
@@ -104,6 +118,7 @@ export default function AdminForm({ section, item, data, onSave, busy, error }) 
     {['rules', 'intervals'].includes(section) &&
       <Field label="Ссылка на источник" name="source_url" type="url" defaultValue={item.source_url || ''} />}
     {error && <p role="alert" className="accent">{error}</p>}
+    {section === 'events' && <p className="muted">После сохранения акция сразу появится на сайте.</p>}
     <button className="btn btn--primary" disabled={busy}>{busy ? 'Сохраняем…' : 'Сохранить'}</button>
   </form>
 }
