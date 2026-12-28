@@ -9,7 +9,7 @@
 //
 // При изменении логики этого файла увеличьте VERSION — старые кеши удалятся.
 
-const VERSION = 'v1'
+const VERSION = 'v2'
 const SHELL = `donor-shell-${VERSION}`
 const API = `donor-api-${VERSION}`
 
@@ -30,9 +30,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request
-  if (req.method !== 'GET') return
+  if (req.method !== 'GET' || req.headers.has('X-Admin-Key')) return
 
   const url = new URL(req.url)
+  if (url.pathname.includes('/api/admin/')) return
 
   if (req.mode === 'navigate') {
     event.respondWith(networkFirst(req, SHELL, './index.html'))

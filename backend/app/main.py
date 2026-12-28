@@ -293,6 +293,8 @@ def delete_center(
             detail="Центр не найден",
         )
 
+    if db.query(Event.id).filter(Event.center_id == center_id).first():
+        raise HTTPException(409, "Сначала отвяжите акции от этого центра")
     db.delete(center)
     db.commit()
 
@@ -480,6 +482,14 @@ def delete_event(
     db.commit()
 
     return {"detail": "Мероприятие успешно удалено"}
+
+
+@app.get("/api/admin/rules", response_model=list[DonationRuleAdminResponse],
+         dependencies=[Depends(require_admin_key)])
+def list_admin_rules(db: Session = Depends(get_db)):
+    return db.query(DonationRule).order_by(
+        DonationRule.category, DonationRule.sort_order, DonationRule.id
+    ).all()
 
 
 @rules_router.get(
@@ -719,6 +729,46 @@ def get_donation_interval_matrix(
     }
 
 
+@app.get("/api/admin/intervals", dependencies=[Depends(require_admin_key)])
+def list_interval_versions(db: Session = Depends(get_db)):
+    rows = db.query(DonationInterval).order_by(DonationInterval.valid_from.desc())
+    versions = {}
+    for row in rows:
+        version = versions.setdefault(row.valid_from, {
+            "valid_from": row.valid_from,
+            "valid_to": row.valid_to,
+            "source_url": row.source_url,
+            "matrix": {},
+        })
+        version["matrix"].setdefault(row.previous_type, {})[row.next_type] = row.days
+    return {"types": DONATION_TYPES, "versions": list(versions.values())}
+
+
+def remove_version(db: Session, valid_from: date):
+    count = db.query(DonationInterval).filter(
+        DonationInterval.valid_from == valid_from
+    ).delete()
+    if not count:
+        raise HTTPException(404, "Версия интервалов не найдена")
+
+
+@app.delete("/api/admin/intervals/{valid_from}", dependencies=[Depends(require_admin_key)])
+def delete_interval_version(valid_from: date, db: Session = Depends(get_db)):
+    remove_version(db, valid_from)
+    db.commit()
+    return {"detail": "Версия удалена"}
+
+
+@app.put("/api/admin/intervals/{valid_from}", dependencies=[Depends(require_admin_key)])
+def update_interval_version(
+    valid_from: date, matrix_data: DonationIntervalMatrixCreate,
+    db: Session = Depends(get_db),
+):
+    # Заменяем все 36 значений одной транзакцией. При ошибке изменения откатятся.
+    remove_version(db, valid_from)
+    return create_donation_interval_matrix(matrix_data, db)
+
+
 @intervals_router.post(
     "/matrix",
     status_code=201,
@@ -735,22 +785,16 @@ def create_donation_interval_matrix(
     matrix_data: DonationIntervalMatrixCreate,
     db: Session = Depends(get_db),
 ):
-    overlapping_version = (
-        db.query(DonationInterval)
-        .filter(
-            or_(
-                DonationInterval.valid_to.is_(None),
-                DonationInterval.valid_to >= matrix_data.valid_from,
-            ),
-            or_(
-                matrix_data.valid_to is None,
-                DonationInterval.valid_from <= matrix_data.valid_to,
-            ),
+    versions = db.query(DonationInterval).filter(
+        or_(
+            DonationInterval.valid_to.is_(None),
+            DonationInterval.valid_to >= matrix_data.valid_from,
         )
-        .first()
     )
+    if matrix_data.valid_to is not None:
+        versions = versions.filter(DonationInterval.valid_from <= matrix_data.valid_to)
 
-    if overlapping_version is not None:
+    if versions.first() is not None:
         raise HTTPException(
             status_code=409,
             detail=(
